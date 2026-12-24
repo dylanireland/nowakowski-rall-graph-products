@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Associative graph products: all open cases of Nowakowski and Rall except Vizing's conjecture"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In 1996 Nowakowski and Rall asked for nine associative graph products and for parameters p of independence,
+  domination and coloring whether p of the product is always at least, or always at most, p(G) p(H). Their
+  tables have 22 open entries, one of them Vizing's conjecture. Others have decided three. This repository has
+  a paper that decides all the others except Vizing's conjecture, and two programs that check the statements for
+  small graphs and the counterexamples. Not peer reviewed. The programs are under the MIT License. The paper and
+  the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - graph products
+  - irredundance
+  - domination
+  - adomatic number
+  - achromatic number
+  - chromatic number
+  - clique cover number
+  - Vizing's conjecture

@@ -1,0 +1,1394 @@
+% Associative graph products: all open cases of Nowakowski and Rall except Vizing's conjecture. Dylan Ireland, December 2026.
+% One file: the figures are TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Associative graph products: all open cases of Nowakowski and Rall except Vizing's conjecture}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+% the products: Cartesian, strong, lexicographic, symmetric difference, equivalence, disjunction, co-Cartesian, co-direct
+\newcommand{\car}{\mathbin{\square}}
+\newcommand{\str}{\mathbin{\boxtimes}}
+\newcommand{\lex}{\mathbin{\bullet}}
+\newcommand{\sym}{\mathbin{\nabla}}
+\newcommand{\eqv}{\mathbin{\equiv}}
+\newcommand{\dis}{\mathbin{\boxtimes^c}}
+\newcommand{\coc}{\mathbin{\square^c}}
+\newcommand{\cod}{\mathbin{\times^c}}
+\newcommand{\ir}{\operatorname{ir}}
+\newcommand{\IR}{\operatorname{IR}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\pn}{\operatorname{pn}}
+\newcommand{\co}[1]{\overline{#1}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Associative graph products]{Associative graph products: all open cases of Nowakowski and Rall except Vizing's conjecture}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C76 (Primary); 05C69, 05C15 (Secondary)}
+\keywords{graph products, irredundance, domination, adomatic number, achromatic number, chromatic number, clique cover
+number, Vizing's conjecture}
+
+\begin{document}
+
+\begin{abstract}
+In 1996 Nowakowski and Rall asked for nine associative graph products and for parameters $p$ of independence, domination
+and coloring whether $p(G\otimes H)\ge p(G)p(H)$ or $p(G\otimes H)\le p(G)p(H)$ holds for all graphs $G$ and $H$. Their
+tables have 22 open entries, one of them Vizing's conjecture. Others have decided three. We decide the rest, except
+Vizing's conjecture. Three true entries were expected to be false: the adomatic number is submultiplicative for the
+direct, the Cartesian and the strong product. This follows from an upper bound for this number in terms of common
+neighbors. Two conjectures on the chromatic number are true. For the complements they say that the clique cover number
+satisfies $\theta(G\otimes H)\ge\theta(G)\theta(H)$ for the Cartesian and the direct product. For the direct product we
+show that $\chi(G)^2\le|V(G)|\,\chi_f(G)$ for every graph $G$, where $\chi_f$ is the fractional chromatic number. Two
+conjectures on the upper irredundance number and one on the achromatic number are true as well. Two others are false: one
+on the lower irredundance number of Cartesian products, by factors with 14 and 8 vertices, and one on the achromatic number
+of equivalence products, by factors with 31 and 33 vertices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Nine products}
+
+All graphs in this paper are finite and simple, and as in \cite{NR} they have at least two vertices. For vertices $a$ and $b$ of
+a graph we write $a\sim b$ if they are adjacent, $a\simeq b$ if they are equal or adjacent, and $a\perp b$ if they are neither
+equal nor adjacent. The complement of a graph $G$ is $\co G$.
+
+A product of two graphs $G$ and $H$ is here a graph with the vertex set $V(G)\times V(H)$. Whether two different vertices
+$(a,x)$ and $(b,y)$ are adjacent depends only on the relation of $a$ and $b$, which can be $\sim$, $=$ or $\perp$, and on the
+relation of $x$ and $y$. There are $256$ rules of this kind. Imrich and Izbicki \cite{II} showed that $20$ of them are
+associative and that $10$ of these depend on the edges of both factors. Table~\ref{tab:products} lists nine of the ten. The
+tenth is the lexicographic product with the two factors exchanged. The last three products in the table are \emph{complementary}
+products: $G\otimes^cH$ is the complement of $\co G\otimes\co H$, for $\otimes=\str,\car,\times$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+product & & $(a,x)$ and $(b,y)$ are adjacent if and only if\\
+\midrule
+direct (categorical) & $G\times H$ & $a\sim b$ and $x\sim y$\\
+Cartesian & $G\car H$ & ($a\sim b$ and $x=y$) or ($a=b$ and $x\sim y$)\\
+strong & $G\str H$ & $a\simeq b$ and $x\simeq y$\\
+lexicographic & $G\lex H$ & $a\sim b$, or ($a=b$ and $x\sim y$)\\
+symmetric difference & $G\sym H$ & exactly one of $a\sim b$ and $x\sim y$ holds\\
+equivalence & $G\eqv H$ & ($a\simeq b$ and $x\simeq y$) or ($a\perp b$ and $x\perp y$)\\
+disjunction & $G\dis H$ & $a\sim b$ or $x\sim y$\\
+co-Cartesian & $G\coc H$ & neither ($a=b$ and $x\perp y$) nor ($a\perp b$ and $x=y$)\\
+co-direct & $G\cod H$ & not both $a\perp b$ and $x\perp y$\\
+\bottomrule
+\end{tabular}
+\caption{The nine products. The vertices $(a,x)$ and $(b,y)$ are different.}
+\label{tab:products}
+\end{table}
+
+Nowakowski and Rall \cite{NR} asked in 1996 how the parameters of independence, domination and coloring behave under these
+products. Let $p$ be such a parameter. Is it true that
+\begin{equation}\label{eq:question}
+  p(G\otimes H)\ge p(G)\,p(H)\qquad\text{or that}\qquad p(G\otimes H)\le p(G)\,p(H)
+\end{equation}
+for all graphs $G$ and $H$? The best known case is Vizing's conjecture \cite{V}. It says that
+$\gamma(G\car H)\ge\gamma(G)\gamma(H)$ for the domination number $\gamma$.
+
+\subsection{The parameters}
+
+The closed neighborhood $N[v]$ of a vertex $v$ is the set of all vertices $w\simeq v$. A set $D$ of vertices is
+\emph{dominating} if it meets $N[v]$ for every vertex $v$. A \emph{private neighbor} of an element $d$ of $D$ is a vertex $w$
+with $N[w]\cap D=\{d\}$, where $w=d$ is allowed. The set $D$ is \emph{irredundant} if each of its elements has a private
+neighbor. A dominating set is minimal if and only if it is irredundant. Table~\ref{tab:parameters} contains the parameters that
+we need. They satisfy
+\begin{equation}\label{eq:chain}
+  \ir(G)\le\gamma(G)\le i(G)\le\beta(G)\le\Gamma(G)\le\IR(G),
+\end{equation}
+see \cite{CHM}. A partition of $V(G)$ into nonempty independent sets such that every two of them are joined by an edge is called
+a \emph{complete coloring} of $G$. The tables in \cite{NR} also have rows for the domatic number and the total domination
+number, but no open entries there.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+$\chi(G)$ & least number of classes in a partition of $V(G)$ into independent sets\\
+$\psi(G)$ & largest number of classes in a complete coloring of $G$ (achromatic number)\\
+$i(G)$, $\beta(G)$ & smallest and largest size of a maximal independent set\\
+$\gamma(G)$, $\Gamma(G)$ & smallest and largest size of a minimal dominating set\\
+$\ir(G)$, $\IR(G)$ & smallest and largest size of a maximal irredundant set\\
+$\ad(G)$ & least number of classes in a partition of $V(G)$ into dominating sets none of\\
+ & which is the union of two disjoint dominating sets (adomatic number)\\
+\bottomrule
+\end{tabular}
+\caption{The parameters.}
+\label{tab:parameters}
+\end{table}
+
+\subsection{The open entries}
+
+The answers to the questions \eqref{eq:question} are collected in two tables in \cite{NR}. There is a row for each parameter and
+each of the two signs, and a column for each product. An entry is a plus if the inequality is true for all $G$ and $H$, a minus
+if there is a counterexample, and a question mark if neither was known. There are $22$ question marks. We write $p\ge p^2$ and
+$p\le p^2$ for the two inequalities, as in \cite{NR}.
+
+Eleven of the open entries form a list of seven conjectures \cite[Section 2.4]{NR}. Nowakowski and Rall believed that the
+following is true for all graphs $G$ and $H$, but could not prove it.
+\begin{enumerate}
+\item $\ir(G\car H)\ge\ir(G)\ir(H)$.
+\item $i(G\times H)\ge i(G)i(H)$.
+\item $\gamma(G\car H)\ge\gamma(G)\gamma(H)$ (Vizing's conjecture).
+\item $\Gamma(G\times H)\ge\Gamma(G)\Gamma(H)$; \ $\Gamma(G\car H)\ge\Gamma(G)\Gamma(H)$.
+\item $\IR(G\dis H)\le\IR(G)\IR(H)$; \ $\IR(G\cod H)\le\IR(G)\IR(H)$.
+\item $\chi(G\coc H)\ge\chi(G)\chi(H)$; \ $\chi(G\cod H)\ge\chi(G)\chi(H)$.
+\item $\psi(G\eqv H)\ge\psi(G)\psi(H)$; \ $\psi(G\cod H)\ge\psi(G)\psi(H)$.
+\end{enumerate}
+For the other eleven entries they expected counterexamples, but had not found any. These are $\Gamma\ge\Gamma^2$ for $\coc$ and
+$\cod$, $\psi\le\psi^2$ for $\sym$ and $\dis$, $\ad\ge\ad^2$ for $\cod$, and $\ad\le\ad^2$ for $\times$, $\car$, $\str$, $\lex$,
+$\sym$ and $\dis$.
+
+\subsection{What was known}
+
+Item 4 is true. Its second part was proved by Bre\v{s}ar \cite{B}, its first part by Bre\v{s}ar, Klav\v{z}ar and Rall
+\cite{BKR}. Item 2 is false: Kuenzel and Rall \cite{KR} found graphs for which $i(G\times H)$ is even smaller than
+$\min\{i(G),i(H)\}$. Vizing's conjecture is open, see the survey \cite{BDG}. Clark and Suen \cite{CS} proved
+$\gamma(G\car H)\ge\frac12\gamma(G)\gamma(H)$, and a recent preprint of Aliabadi and Krop \cite{AK} has $\frac23$ in place of
+$\frac12$. In 2022 item 1 was still unknown \cite[Section 6]{KR}. We have not found any other work on the remaining entries.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+The inequalities in Table~\ref{tab:results} that are marked as true hold for all graphs $G$ and $H$, and there are
+counterexamples to those that are marked as false.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cllll}
+\toprule
+item & inequality & product & answer & proof\\
+\midrule
+1 & $\ir\ge\ir^2$ & $\car$ & false & Theorem~\ref{thm:ir}\\
+2 & $i\ge i^2$ & $\times$ & false & \cite{KR}\\
+3 & $\gamma\ge\gamma^2$ & $\car$ & open & (Vizing's conjecture)\\
+4 & $\Gamma\ge\Gamma^2$ & $\times$, $\car$ & true & \cite{BKR}, \cite{B}\\
+5 & $\IR\le\IR^2$ & $\dis$, $\cod$ & true & Theorems~\ref{thm:dis} and~\ref{thm:IRcod}\\
+6 & $\chi\ge\chi^2$ & $\coc$, $\cod$ & true & Theorems~\ref{thm:clique} and~\ref{thm:chicod}\\
+7 & $\psi\ge\psi^2$ & $\eqv$ & false & Corollary~\ref{cor:eqv}\\
+ & & $\cod$ & true & Theorem~\ref{thm:psi}\\
+\midrule
+ & $\Gamma\ge\Gamma^2$ & $\coc$, $\cod$ & false & Proposition~\ref{prop:small}(a)\\
+ & $\psi\le\psi^2$ & $\sym$, $\dis$ & false & Proposition~\ref{prop:small}(b)\\
+ & $\ad\ge\ad^2$ & $\cod$ & false & Proposition~\ref{prop:small}(c)\\
+ & $\ad\le\ad^2$ & $\lex$, $\sym$, $\dis$ & false & Proposition~\ref{prop:small}(d)\\
+ & $\ad\le\ad^2$ & $\times$, $\car$, $\str$ & true & Theorem~\ref{thm:ad}\\
+\bottomrule
+\end{tabular}
+\caption{The $22$ open entries of 1996. The first column is the number in the list of conjectures.}
+\label{tab:results}
+\end{table}
+
+So ten entries are true, eleven are false, and only Vizing's conjecture remains open. The two entries for $\Gamma$ in the lower
+half of the table follow already from Theorems 3.6 and 3.11 of \cite{NR}. The last line is a surprise, since counterexamples
+were expected there. Three of the tools may be of interest without the tables.
+
+The first one is an upper bound for the adomatic number. If a graph $P$ has $k$ vertices with at most $k$ common closed
+neighbors, then $\ad(P)\le k$ (Theorem~\ref{thm:thin}). The case $k=2$ contains a theorem of Zelinka \cite{Z}, and it gives
+$\ad(G\car H)\le2$ for all $G$ and $H$.
+
+The second one concerns the clique cover number $\theta(A)$ of a graph $A$, the least number of cliques that cover $V(A)$. Since
+$\theta(A)=\chi(\co A)$, item 6 says that
+\begin{equation}\label{eq:theta}
+  \theta(A\car B)\ge\theta(A)\,\theta(B)\qquad\text{and}\qquad\theta(A\times B)\ge\theta(A)\,\theta(B)
+\end{equation}
+for all graphs $A$ and $B$. We have $\gamma(A)\le\theta(A)$, and the first inequality is a companion of Vizing's conjecture. It
+follows from the double count that Clark and Suen used for their theorem, and nothing is lost in this case
+(Section~\ref{sec:coc}).
+
+The third one is the inequality $\chi(G)^2\le|V(G)|\,\chi_f(G)$ for the fractional chromatic number (Lemma~\ref{lem:root}). We
+need it for the second part of \eqref{eq:theta}. We have not found this inequality, or \eqref{eq:theta}, or
+Theorem~\ref{thm:thin} in the literature.
+
+Item 1 fails for two small graphs. Remove two disjoint edges from $K_7$ and add a leaf at every vertex. This graph has $\ir=7$.
+The $4$-cycle with a leaf at every vertex has $\ir=4$. But their Cartesian product has a maximal irredundant set with $26$
+vertices. We also give examples in which $\ir(G\car H)/(\ir(G)\ir(H))$ is arbitrarily close to $\frac23$ (Section~\ref{sec:ir}).
+
+The first half of item 7 fails, too, but only for larger graphs. By a computation there is no counterexample in which both
+factors have at most $5$ vertices. We construct a graph $G$ with $47$ vertices, $\psi(G)\ge44$ and $\psi(G\eqv G)\le1935<44^2$,
+and a pair of graphs with $31$ and $33$ vertices. The difference $\psi(G)\psi(H)-\psi(G\eqv H)$ can be arbitrarily large
+(Section~\ref{sec:eqv}).
+
+Sections~\ref{sec:ad} to~\ref{sec:small} can be read independently of each other, except that Section~\ref{sec:small} uses some
+statements of Section~\ref{sec:ad}. Section~\ref{sec:programs} describes two programs that check the statements for small
+graphs. The proofs do not use them.
+
+\section{The adomatic number and thin sets}\label{sec:ad}
+
+\subsection{An upper bound}
+
+A dominating set is called \emph{indivisible} \cite{Z} if it is not the union of two disjoint dominating sets. So $\ad(P)$ is
+the least number of classes in a partition of $V(P)$ into indivisible dominating sets. Such partitions exist: we can start with
+the single class $V(P)$ and split classes as long as possible. The adomatic number was introduced by Cockayne and Hedetniemi
+\cite{CH}.
+
+\begin{lemma}\label{lem:one}
+We have $\ad(P)=1$ if and only if $P$ has an isolated vertex.
+\end{lemma}
+
+\begin{proof}
+The equation $\ad(P)=1$ means that $V(P)$ is indivisible. An isolated vertex belongs to every dominating set, so if there is
+one, then $V(P)$ is indivisible. Now suppose that $P$ has no isolated vertex, and let $D$ be a minimal dominating set. Every
+$d\in D$ has a private neighbor $w$. If $w\ne d$, then $w\notin D$, and if $w=d$, then no neighbor of $d$ is in $D$. In both
+cases $d$ has a neighbor outside $D$. So $V(P)\setminus D$ is a dominating set, too, and $V(P)$ is not indivisible.
+\end{proof}
+
+\begin{theorem}\label{thm:thin}
+Let $z_1,\dots,z_k$ be vertices of a graph $P$, not necessarily different. If at most $k$ vertices of $P$ lie in all of the sets
+$N[z_1],\dots,N[z_k]$, then $\ad(P)\le k$.
+\end{theorem}
+
+\begin{proof}
+We call a set $D$ of vertices \emph{thin} if there is a vertex $z$ with $|D\cap N[z]|\le1$. Subsets of thin sets are thin. If a
+dominating set $D$ is thin, then it is indivisible, because only one of two disjoint subsets of $D$ can meet $N[z]$. So it is
+enough to find a partition of $V(P)$ into at most $k$ thin dominating sets.
+
+There is a partition of $V(P)$ into at most $k$ thin sets. To see this, let $q_1,\dots,q_r$ be the vertices that lie in all sets
+$N[z_i]$, so that $r\le k$. Let $D_i=(V(P)\setminus N[z_i])\cup\{q_i\}$ for $i\le r$ and $D_i=V(P)\setminus N[z_i]$ for
+$r<i\le k$. These sets are thin. They cover $V(P)$, because every vertex except $q_1,\dots,q_r$ is outside some $N[z_i]$. Now
+keep each vertex in only one of the sets that contain it, and omit empty sets.
+
+Consider all partitions of $V(P)$ into nonempty thin sets that have the least possible number of classes. This number is at most
+$k$. Among these partitions choose one with the least number of edges inside the classes. We claim that all its classes are
+dominating. Suppose that a class $D$ does not meet $N[v]$. Then $v$ lies in another class $E$.
+
+If $v$ has no neighbor in $E$, then $(D\cup E)\cap N[v]=\{v\}$. So $D\cup E$ is thin, and if we replace $D$ and $E$ by
+$D\cup E$, we get a partition into fewer thin sets, a contradiction.
+
+If $v$ has a neighbor in $E$, we move $v$ from $E$ to $D$. The set $D\cup\{v\}$ is thin, because it meets $N[v]$ only in $v$.
+The set $E\setminus\{v\}$ is thin and not empty. The number of classes is the same as before. But there are fewer edges inside
+the classes, since $v$ has a neighbor in $E$ and none in $D$. This is a contradiction, too.
+\end{proof}
+
+\begin{corollary}\label{cor:thin}
+\begin{enumerate}
+\item[(a)] (Zelinka \cite{Z}) If a graph $P$ has no isolated vertex and is disconnected or has diameter at least $3$, then
+$\ad(P)=2$.
+\item[(b)] We have $\ad(P)\le\gamma(\co P)$ for every graph $P$.
+\item[(c)] We have $\ad(G\car H)=1$ if $G$ and $H$ both have an isolated vertex, and $\ad(G\car H)=2$ otherwise.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Two vertices in different components, or at distance at least $3$, have no common closed neighbor. So $\ad(P)\le2$, and the
+rest is Lemma~\ref{lem:one}.
+
+(b) Let $z_1,\dots,z_k$ be the elements of a dominating set of $\co P$ with $k=\gamma(\co P)$. Suppose that $w$ is not one of
+them, but lies in all sets $N[z_i]$. Then $w$ is adjacent to all $z_i$ in $P$ and to none of them in $\co P$, a contradiction.
+So at most $k$ vertices lie in all sets $N[z_i]$.
+
+(c) Take $a\ne b$ in $V(G)$ and $x\ne y$ in $V(H)$. A vertex in $N[(a,x)]\cap N[(b,y)]$ differs from $(a,x)$ in at most one
+coordinate, and also from $(b,y)$. So it is $(a,y)$ or $(b,x)$, and Theorem~\ref{thm:thin} with $k=2$ gives $\ad(G\car H)\le2$.
+A vertex $(a,x)$ is isolated in $G\car H$ if and only if $a$ and $x$ are isolated. So the claim follows from
+Lemma~\ref{lem:one}.
+\end{proof}
+
+\subsection{Products}
+
+The following lemma is an exercise of Lov\'asz \cite[Problem 13.33]{Lbook} on hypergraphs, applied to the sets $A\cap N[v]$.
+
+\begin{lemma}\label{lem:pair}
+Let $A$ be an indivisible dominating set of a graph $G$. Then there are vertices $a$ and $a'$ of $G$, possibly equal, such that
+exactly one element of $A$ lies in $N[a]\cap N[a']$.
+\end{lemma}
+
+\begin{proof}
+The sets $A_v=A\cap N[v]$ are not empty. If one of them has only one element, let $a=a'=v$. Now let all of them have at least
+two elements, and suppose that $|A_v\cap A_w|\ne1$ for all $v$ and $w$. We color the elements of $A$ red or blue, one after the
+other, such that at no time a set $A_v$ has all its elements colored with the same color. Suppose that this fails for the
+element $q$. Then red is forbidden by a set $A_v$ that contains $q$ and otherwise only red elements, and blue is forbidden by a
+set $A_w$ that contains $q$ and otherwise only blue elements. So $A_v\cap A_w=\{q\}$, a contradiction. Hence the coloring
+exists. In the end every $A_v$ has red and blue elements. So $A$ is the union of two disjoint dominating sets, which is not
+possible.
+\end{proof}
+
+\begin{theorem}\label{thm:ad}
+Let $\otimes$ be the direct, the Cartesian or the strong product. Then $\ad(G\otimes H)\le\ad(G)\ad(H)$ for all graphs $G$ and
+$H$.
+\end{theorem}
+
+\begin{proof}
+For the Cartesian product this follows from Corollary~\ref{cor:thin}(c) and Lemma~\ref{lem:one}. So let $\otimes$ be the direct
+or the strong product, and let $P=G\otimes H$. Then the closed neighborhood of a vertex $(a,x)$ of $P$ is contained in
+$N[a]\times N[x]$. Let $m=\ad(G)$ and $n=\ad(H)$.
+
+Let $m,n\ge2$. Let $A_1,\dots,A_m$ be a partition of $V(G)$ into indivisible dominating sets. For each $i$ we choose vertices
+$a_i,a_i'$ for $A_i$ as in Lemma~\ref{lem:pair}. A vertex that lies in the closed neighborhoods of all these $2m$ vertices
+belongs to one of the sets $A_i$, and it is the only one of its kind in $A_i$. So there are at most $m$ such vertices. In the
+same way there is a list of $2n$ vertices of $H$ with at most $n$ common closed neighbors. We have $mn\ge2m$ and $mn\ge2n$. So
+we can choose $mn$ vertices $z_1,\dots,z_{mn}$ of $P$ such that every vertex of the first list is the first coordinate of some
+$z_j$ and every vertex of the second list is the second coordinate of some $z_j$. The vertices in all sets $N[z_j]$ have one of
+at most $m$ first coordinates and one of at most $n$ second coordinates. So there are at most $mn$ of them, and
+Theorem~\ref{thm:thin} gives $\ad(P)\le mn$.
+
+Let $m=1$ or $n=1$. By symmetry we can assume that $m=1$. Then $G$ has an isolated vertex $g$ by Lemma~\ref{lem:one}. In the
+direct product the vertices $(g,x)$ are isolated, and $\ad(P)=1$. Let $\otimes$ be the strong product. If $H$ has an isolated
+vertex $h$, then $(g,h)$ is isolated and $\ad(P)=1$. If not, then $n\ge2$. The vertices $(g,x)$ with $x\in V(H)$ are not joined
+to the other vertices of $P$, so $P$ is not connected. Two vertices in different components have no common closed neighbor, and
+Theorem~\ref{thm:thin} gives $\ad(P)\le2\le n$.
+\end{proof}
+
+The three products behave differently. For the Cartesian product the adomatic number is at most $2$. For the strong product
+Theorem~\ref{thm:ad} is sharp, because $K_m\str K_n=K_{mn}$ and $\ad(K_n)=n$. For the direct product there is a bound that is
+linear in the smaller one of the two numbers, and it has the right order of magnitude.
+
+\begin{proposition}\label{prop:direct}
+For all graphs $G$ and $H$ we have
+\begin{equation}\label{eq:three}
+  \ad(G\times H)\le3\min\{\ad(G),\ad(H)\}.
+\end{equation}
+On the other hand, $\ad(K_n)=n$ and $\ad(K_n\times K_n)\ge n/5$ for all $n\ge2$.
+\end{proposition}
+
+\begin{proof}
+Let $m=\ad(G)$. If $m=1$, then $\ad(G\times H)=1$ as above. Let $m\ge2$, let $Q$ be the set of the at most $m$ common closed
+neighbors of the $2m$ vertices $a_i,a_i'$ from the last proof, and let $S$ consist of these vertices and of the elements of $Q$.
+So $|S|\le3m$. No vertex of $G$ is adjacent to all elements of $S$, because it would belong to $Q$ and so to $S$, but no vertex
+is adjacent to itself. In particular $|S|\ge2$, since $G$ has no isolated vertex. Take a vertex $x$ of $H$. The vertices $(c,x)$
+of $G\times H$ with $c\in S$ are pairwise nonadjacent, and they have no common neighbor. So they have no common closed neighbor,
+and Theorem~\ref{thm:thin} gives $\ad(G\times H)\le|S|\le3m$. By symmetry this proves \eqref{eq:three}.
+
+In $K_n$ every single vertex is a dominating set, so $\ad(K_n)=n$. In $K_n\times K_n$ a vertex that is not dominated by $(a,x)$
+has the first coordinate $a$ or the second coordinate $x$. So three vertices with three different first and three different
+second coordinates form a dominating set. Hence an indivisible dominating set does not contain six vertices with different first
+and different second coordinates. By K\"onig's theorem it is contained in the union of five rows and columns, so it has at most
+$5n$ elements. A partition of the $n^2$ vertices into such sets has at least $n/5$ classes.
+\end{proof}
+
+\section{Clique covers and the co-Cartesian product}\label{sec:coc}
+
+Let $\theta(A)$ be the clique cover number of a graph $A$, the least number of cliques whose union is $V(A)$. Then
+$\chi(G)=\theta(\co G)$. Since the complement of $G\coc H$ is $\co G\car\co H$, the two statements of the following theorem are
+equivalent.
+
+\begin{theorem}\label{thm:clique}
+We have $\theta(A\car B)\ge\theta(A)\,\theta(B)$ for all graphs $A$ and $B$. Equivalently, $\chi(G\coc H)\ge\chi(G)\,\chi(H)$
+for all graphs $G$ and $H$.
+\end{theorem}
+
+A clique of $A\car B$ lies in one row $\{a\}\times V(B)$ or in one column $V(A)\times\{x\}$. We forget the graphs and prove a
+statement on covers of a grid. If $\FF$ is a family of subsets of a finite set $V$ with union $V$, let $\rho(\FF)$ be the least
+number of members of $\FF$ with union $V$.
+
+\begin{theorem}\label{thm:grid}
+Let $V$ and $W$ be finite sets, $\FF$ a family of subsets of $V$ with union $V$, and $\QQ$ a family of subsets of $W$ with union
+$W$. Suppose that $V\times W$ is the union of $N$ sets, each of the form $\{a\}\times Q$ with $a\in V$, $Q\in\QQ$ or of the form
+$F\times\{x\}$ with $F\in\FF$, $x\in W$. Then $N\ge\rho(\FF)\,\rho(\QQ)$.
+\end{theorem}
+
+\begin{proof}
+We call the sets of the first form row sets and the other ones column sets. For $x\in W$ let $t_x$ be the number of column sets
+$F\times\{x\}$, and let $N_x$ be the set of all $a\in V$ for which $(a,x)$ lies in a row set. Let $p=\rho(\FF)$, and let
+$F_1,\dots,F_p$ be members of $\FF$ with union $V$. We choose a partition of $V$ into sets $Z_1,\dots,Z_p$ with
+$Z_i\subseteq F_i$.
+
+For $x\in W$ let $j_x$ be the number of all $i$ with $Z_i\cap N_x=\emptyset$. The sets $F_i$ for the other $p-j_x$ indices cover
+$N_x$, and the sets $F$ of the column sets at $x$ cover $V\setminus N_x$. So $p\le(p-j_x)+t_x$, that is, $j_x\le t_x$.
+
+Now fix $i$, and let $r_i$ be the number of row sets $\{a\}\times Q$ with $a\in Z_i$. If $Z_i\cap N_x\ne\emptyset$, then $x$
+belongs to the set $Q$ of one of these row sets. For every other $x$ we take a member of $\QQ$ that contains $x$. In this way we
+cover $W$, so
+\[
+  \rho(\QQ)\le r_i+\bigl|\{x\in W:Z_i\cap N_x=\emptyset\}\bigr|.
+\]
+We sum over $i=1,\dots,p$. Every row set is counted in exactly one $r_i$. So
+\[
+  \rho(\FF)\,\rho(\QQ)\le\sum_{i=1}^pr_i+\sum_{x\in W}j_x\le\sum_{i=1}^pr_i+\sum_{x\in W}t_x=N.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clique}]
+Let $K$ be a clique of $A\car B$. Every two of its vertices differ in exactly one coordinate. If $K$ contains two vertices
+$(a,x)$ and $(a,y)$ of one row, then every other vertex $(b,z)$ of $K$ is in this row, too, because $b\ne a$ would imply $z=x$
+and $z=y$. If $K$ does not contain two vertices of one row, then all its vertices have the same second coordinate. So
+$K=\{a\}\times Q$ with a clique $Q$ of $B$, or $K=F\times\{x\}$ with a clique $F$ of $A$. Theorem~\ref{thm:grid} for the
+families of all cliques of $A$ and of $B$ gives $\theta(A\car B)\ge\theta(A)\,\theta(B)$.
+\end{proof}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:grid} is the double count of Clark and Suen \cite{CS}. The closed neighborhood of $(a,x)$ in
+$A\car B$ is the union of $\{a\}\times N[x]$ and $N[a]\times\{x\}$. So a dominating set $D$ gives a cover of $V(A)\times V(B)$
+with $2|D|$ sets, and Theorem~\ref{thm:grid} gives $2\gamma(A\car B)\ge\gamma(A)\gamma(B)$, which is their theorem. A clique
+lies in a row or in a column, and therefore the factor $2$ does not occur in Theorem~\ref{thm:clique}. We always have
+$\gamma\le\theta$. For graphs $A$ with $\gamma(A)=\theta(A)$ Vizing's conjecture was proved by Barcalkin and German \cite{BG},
+see \cite[Section 2]{BDG}.
+\end{remark}
+
+\section{The co-direct product and the fractional chromatic number}\label{sec:cod}
+
+In $G\cod H$ two different vertices $(a,x)$ and $(b,y)$ are nonadjacent if and only if $a\perp b$ and $x\perp y$.
+
+A \emph{weighting} of a graph $G$ is a function $f:V(G)\to[0,\infty)$ such that $f(I)=\sum_{v\in I}f(v)\le1$ for every
+independent set $I$. The fractional chromatic number $\chi_f(G)$ is the largest total weight $f(V(G))$ of a weighting. (Usually
+it is defined by fractional colorings. By the duality theorem of linear programming this is the same number.) Let $n=|V(G)|$,
+and let $\beta(G)$ be the independence number. Then
+\begin{equation}\label{eq:chif}
+  \frac n{\beta(G)}\le\chi_f(G)\le n,\qquad\chi_f(G')\le\chi_f(G)\quad\text{for every induced subgraph $G'$ of $G$.}
+\end{equation}
+The first inequality follows from the constant weighting $1/\beta(G)$, the second one from $f(v)\le1$. For the third one we
+extend a weighting of $G'$ by $0$.
+
+\begin{lemma}\label{lem:root}
+We have $\chi(G)^2\le|V(G)|\,\chi_f(G)$ for every graph $G$.
+\end{lemma}
+
+\begin{proof}
+Here we also allow a graph with one vertex, for which the claim is true. We use induction on $n=|V(G)|$. Let $c=\chi_f(G)$ and
+$\beta=\beta(G)$.
+
+\emph{The case $\beta\ge4$.} Let $I$ be an independent set with $\beta$ elements. If $I=V(G)$, then $\chi(G)=1$ and $nc\ge1$.
+Otherwise the induction hypothesis for $G-I$ and \eqref{eq:chif} give $\chi(G)\le1+\chi(G-I)\le1+\sqrt{(n-\beta)c}$. Since
+$c\ge n/\beta$, we have
+\[
+  \sqrt{nc}-\sqrt{(n-\beta)c}=\frac{\beta\sqrt c}{\sqrt n+\sqrt{n-\beta}}\ge\frac{\beta\sqrt c}{2\sqrt n}\ge\frac{\sqrt\beta}2\ge1 ,
+\]
+and so $\chi(G)\le\sqrt{nc}$.
+
+\emph{The case $\beta\le3$.} We show that
+\begin{equation}\label{eq:third}
+  \chi(G)\le\frac{n+2c}3 .
+\end{equation}
+This is enough. Let $u=c/n$. By \eqref{eq:chif} we have $\frac13\le u\le1$. So $(4u-1)(u-1)\le0$, which is the same as
+$(1+2u)^2\le9u$. Hence \eqref{eq:third} gives $\chi(G)^2\le n^2(1+2u)^2/9\le n^2u=nc$.
+
+To prove \eqref{eq:third}, take as many pairwise disjoint independent sets with three elements as possible. Let $t$ be their
+number, and let $G'$ be the graph induced by the other $n'=n-3t$ vertices. If $n'=0$, then $\chi(G)\le t=n/3$. Let $n'>0$. The
+independent sets of $G'$ are the single vertices and the pairs of nonadjacent vertices. Let $M$ be a largest set of pairwise
+disjoint pairs of nonadjacent vertices of $G'$. Let $\nu=|M|$, and let $U$ be the set of the vertices of $G'$ that are in no
+pair of $M$. We use one color for each pair in $M$ and one for each vertex in $U$, so $\chi(G')\le n'-\nu$.
+
+We now define a weighting of $G'$. The vertices in $U$ are pairwise adjacent, because $M$ is as large as possible. Let $\{u,v\}$
+be a pair in $M$. There are no two different vertices $w,w'$ in $U$ with $u\perp w$ and $v\perp w'$, since otherwise we could
+replace the pair $\{u,v\}$ by the pairs $\{u,w\}$ and $\{v,w'\}$. So there are two types of pairs.
+\begin{enumerate}
+\item[(i)] One vertex of the pair, say $u$, is adjacent to all vertices in $U$. Then $u$ gets the weight $\frac12$, and $v$ gets
+the weight $0$.
+\item[(ii)] There is exactly one $w\in U$ with $u\perp w$, and it is also the only one with $v\perp w$. Then $u$ and $v$ both
+get the weight $\frac12$. We call $w$ marked.
+\end{enumerate}
+The marked vertices in $U$ get the weight $\frac12$ and the other vertices in $U$ the weight $1$. This is a weighting: two
+nonadjacent vertices from pairs in $M$ have together at most the weight $1$. Two nonadjacent vertices, one from $U$ and one from
+a pair in $M$, have together at most the weight $1+0$ if the pair is of type (i), and $\frac12+\frac12$ if it is of type (ii).
+
+Compared with the weight $1$ for every vertex, a pair of type (i) loses $\frac32$. A pair of type (ii) loses $1$, and its marked
+vertex loses $\frac12$. So the total weight is at least $n'-\frac32\nu$, and $\chi_f(G')\ge n'-\frac32\nu$. Together with
+\eqref{eq:chif} we get
+\[
+  \chi(G')\le n'-\nu=\tfrac13\bigl(n'+2(n'-\tfrac32\nu)\bigr)\le\tfrac13\bigl(n'+2\chi_f(G')\bigr)\le\tfrac13(n'+2c),
+\]
+and $\chi(G)\le t+\chi(G')\le t+\frac13(n-3t+2c)=\frac13(n+2c)$.
+\end{proof}
+
+By \eqref{eq:chif} the lemma implies $\chi(G)\le\sqrt{\beta(G)}\,\chi_f(G)$. For graphs with a small independence number this is
+better than the bound $\chi(G)\le(1+\ln\beta(G))\,\chi_f(G)$ of Lov\'asz \cite{Lratio}.
+
+\begin{theorem}\label{thm:chicod}
+For all graphs $G$ and $H$ we have
+\[
+  \chi(G\cod H)\ge\max\bigl\{|V(H)|\,\chi_f(G),\ |V(G)|\,\chi_f(H)\bigr\}\ge\chi(G)\,\chi(H).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $f$ be a weighting of $G$ with total weight $\chi_f(G)$. We give the vertex $(a,x)$ of $G\cod H$ the weight $f(a)$. Let $I$
+be an independent set of $G\cod H$. The first coordinates of its elements are pairwise different and nonadjacent. So they form
+an independent set of $G$, and the weight of $I$ is at most $1$. Hence the number of colors in a proper coloring of $G\cod H$ is
+at least the total weight, which is $|V(H)|\,\chi_f(G)$. By symmetry it is at least $|V(G)|\,\chi_f(H)$. The larger one of these
+two numbers is at least the square root of their product. By Lemma~\ref{lem:root} this root is
+\[
+  \sqrt{|V(G)|\,\chi_f(G)}\,\sqrt{|V(H)|\,\chi_f(H)}\ge\chi(G)\,\chi(H).\qedhere
+\]
+\end{proof}
+
+For $A=\co G$ and $B=\co H$ this is the second part of \eqref{eq:theta}, because the complement of $G\cod H$ is
+$\co G\times\co H$.
+
+\section{The achromatic number of the co-direct product}\label{sec:psi}
+
+The second half of item 7 is true. The following lemma says that we need not use all vertices.
+
+\begin{lemma}\label{lem:extend}
+If a graph has $t$ pairwise disjoint nonempty independent sets, every two of them joined by an edge, then its achromatic number
+is at least $t$.
+\end{lemma}
+
+\begin{proof}
+We add the other vertices one after the other. If the next vertex has a neighbor in each of the present sets, it forms a new
+set. Otherwise we put it into a set in which it has no neighbor. All sets stay independent, and every two are still joined by an
+edge.
+\end{proof}
+
+\begin{theorem}\label{thm:psi}
+We have $\psi(G\cod H)\ge\psi(G)\,\psi(H)$ for all graphs $G$ and $H$.
+\end{theorem}
+
+\begin{proof}
+Let $A_1,\dots,A_p$ and $X_1,\dots,X_q$ be complete colorings of $G$ and of $H$ with $p=\psi(G)$ and $q=\psi(H)$. We define two
+families of independent sets of $P=G\cod H$.
+
+Let $|A_i|\le|X_j|$, and write $A_i=\{a_0,\dots,a_{r-1}\}$ and $X_j=\{x_0,\dots,x_{s-1}\}$. For $l=0,\dots,s-1$ let $K_l$ be the
+set of the $r$ vertices $(a_u,x_{u+l})$ with $0\le u<r$, where the index $u+l$ is taken modulo $s$. These $s$ sets form a
+partition of $A_i\times X_j$. Since $r\le s$, any two elements of $K_l$ have different first and different second coordinates.
+These are nonadjacent, because $A_i$ and $X_j$ are independent. So $K_l$ is independent in $P$. It contains one vertex $(a,x)$
+for every $a\in A_i$. Let $\RR$ be the family of all sets $K_l$, for all pairs $(i,j)$ with $|A_i|\le|X_j|$.
+
+Every two sets $K,K'$ in $\RR$ are joined by an edge. Let $K\subseteq A_i\times X_j$ and $K'\subseteq A_{i'}\times X_{j'}$. If
+$i=i'$, then for $a\in A_i$ there are vertices $(a,x)\in K$ and $(a,y)\in K'$. They are different, because $K$ and $K'$ are
+disjoint, and so they are adjacent. If $i\ne i'$, there is an edge of $G$ that joins some $a\in A_i$ to some $b\in A_{i'}$. For
+the vertices $(a,x)\in K$ and $(b,y)\in K'$ we have $a\sim b$, so they are adjacent.
+
+Let $\CC$ be the family that we get in the same way with the two factors exchanged, for all pairs $(i,j)$ with $|X_j|\le|A_i|$.
+Every such pair gives $|A_i|$ sets. If $|A_i|<|X_j|$, the pair $(i,j)$ gives $|X_j|\ge2$ sets in $\RR$. If $|A_i|>|X_j|$, it
+gives $|A_i|\ge2$ sets in $\CC$. If $|A_i|=|X_j|$, it gives at least one set in $\RR$ and one in $\CC$. So $|\RR|+|\CC|\ge2pq$,
+and one of the families has at least $pq$ members. Now use Lemma~\ref{lem:extend}.
+\end{proof}
+
+\section{The achromatic number of the equivalence product}\label{sec:eqv}
+
+The first half of item 7 is false. By Table~\ref{tab:products} two different vertices $(a,x)$ and $(b,y)$ of $G\eqv H$ are
+adjacent if and only if the statements $a\simeq b$ and $x\simeq y$ are both true or both false. The idea of the counterexample
+is this. The product contains a large clique, and its vertices are in different classes of a complete coloring. All other
+classes have to be joined to these. An independent set that has edges to all vertices of the clique needs vertices of certain
+kinds, and there are only few of them. If a class has no edge to some vertices of the clique, then the classes of these vertices
+need additional vertices, and these are missing elsewhere.
+
+\subsection{The graphs}
+
+Let $p\ge2$, $k\ge1$ and $\mu\ge1$. We say that a graph $G$ is of the kind $(p,k,\mu)$ if it has the following form.
+\begin{itemize}
+\item There are $2p$ vertices $a_i^e$ with $1\le i\le p$ and $e\in\{0,1\}$. The vertices $a_i^e$ and $a_n^g$ are adjacent if and
+only if $i\ne n$ and $e\ne g$. Let $A_i=\{a_i^0,a_i^1\}$, and let $A$ be the union of $A_1,\dots,A_p$.
+\item There is a clique $S_0$ with $2k$ vertices. Every $b\in S_0$ has a type $\sigma=(\sigma_1,\dots,\sigma_p)\in\{0,1\}^p$,
+and $b$ is adjacent to $a_i^e$ if and only if $e=\sigma_i$. Each of the $2^p$ types occurs at least $\mu$ times, and for every
+$i$ exactly $k$ vertices in $S_0$ have $\sigma_i=0$.
+\item There is one more vertex $b_0$, which is adjacent to all others.
+\end{itemize}
+For example, if every type occurs exactly $m$ times, then $G$ is of the kind $(p,2^{p-1}m,m)$. The left part of
+Figure~\ref{fig:eqv} shows the case $p=3$. The set $S=S_0\cup\{b_0\}$ is a clique with $s=2k+1$ vertices, and $G$ has $s+2p$
+vertices. Every vertex in $S$ has a neighbor in each $A_i$, and $a_i^0\sim a_n^1$ for $i\ne n$. So the sets $\{b\}$ with
+$b\in S$ and the sets $A_1,\dots,A_p$ form a complete coloring, and
+\begin{equation}\label{eq:psiG}
+  \psi(G)\ge s+p .
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:one}
+  \text{if $v\ne b_0$, then for every $i$ exactly one of $v\simeq a_i^0$ and $v\simeq a_i^1$ is true.}
+\end{equation}
+For $v\in S_0$ and for $v=a_n^g$ with $n\ne i$ this is the definition, and for $v\in A_i$ it holds because $a_i^0\perp a_i^1$.
+For $v=b_0$ both are true.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % left: the 6-cycle A for p = 3, its three opposite pairs, the clique S and one vertex b of type (0,0,1)
+  \draw (0:1.25) -- (60:1.25) -- (120:1.25) -- (180:1.25) -- (240:1.25) -- (300:1.25) -- cycle;
+  \draw[dashed] (0:1.25) -- (180:1.25);
+  \draw[dashed] (60:1.25) -- (240:1.25);
+  \draw[dashed] (120:1.25) -- (300:1.25);
+  \draw (3.6,0) -- (0:1.25);
+  \draw (3.6,0) -- (60:1.25);
+  \draw (3.6,0) -- (300:1.25);
+  \draw[black!55] (3.95,0) ellipse (0.75 and 1.45);
+  \foreach \ang in {0,60,120,180,240,300} {\fill (\ang:1.25) circle (0.07);}
+  \foreach \hx/\hy in {3.6/0, 3.95/0.95, 4.2/0.35, 4.25/-0.4, 3.95/-0.95} {\fill (\hx,\hy) circle (0.07);}
+  \node[above] at (60:1.25) {\small $a_1^0$};
+  \node[above] at (120:1.25) {\small $a_2^1$};
+  \node[left] at (180:1.25) {\small $a_3^0$};
+  \node[below] at (240:1.25) {\small $a_1^1$};
+  \node[below] at (300:1.25) {\small $a_2^0$};
+  \node at (1.62,-0.27) {\small $a_3^1$};
+  \node[below] at (3.62,-0.05) {\small $b$};
+  \node[above] at (3.95,0.98) {\small $b_0$};
+  \node at (4.95,0) {\small $S$};
+  % right: the vertices of the product, rows b_0, S_0, A and columns y_0, T_0, X, with their weights
+  \fill[black!12] (6.6,-0.5) rectangle (9,1.6);
+  \foreach \hx in {6.6,7.3,9,10.4} {\draw (\hx,-1.6) -- (\hx,1.6);}
+  \foreach \hy in {-1.6,-0.5,1,1.6} {\draw (6.6,\hy) -- (10.4,\hy);}
+  \node[above] at (6.95,1.6) {\small $y_0$};
+  \node[above] at (8.15,1.6) {\small $T_0$};
+  \node[above] at (9.7,1.6) {\small $X$};
+  \node[left] at (6.6,1.3) {\small $b_0$};
+  \node[left] at (6.6,0.25) {\small $S_0$};
+  \node[left] at (6.6,-1.05) {\small $A$};
+  \node at (8.15,0.25) {clique};
+  \node at (9.7,1.3) {$1$};
+  \node at (9.7,0.25) {$\frac12$};
+  \node at (6.95,-1.05) {$1$};
+  \node at (8.15,-1.05) {$\frac12$};
+  \node at (9.7,-1.05) {$0$};
+\end{tikzpicture}
+\caption{Left: the graph $G$ for $p=3$. The vertices in $A$ form a $6$-cycle, and the dashed lines show the pairs $A_1,A_2,A_3$.
+The vertex $b$ in $S_0$ has the type $(0,0,1)$. The other edges at $S$ are not drawn. Right: the vertices of $G\eqv H$. The set
+$(S_0\cup\{b_0\})\times(T_0\cup\{y_0\})$ is a clique. The numbers are the weights of the other vertices.}
+\label{fig:eqv}
+\end{figure}
+
+From now on let $G$ be of the kind $(p,k,\mu)$ and $H$ of the kind $(q,l,\nu)$. For $H$ we write $x_j^f$, $X_j$, $X$, $\tau$,
+$T_0$, $y_0$, $T$ and $t=2l+1$ in place of $a_i^e$, $A_i$, $A$, $\sigma$, $S_0$, $b_0$, $S$ and $s$. Let $P=G\eqv H$.
+
+\subsection{The weights}
+
+The set $S\times T$ is a clique of $P$. Let $Q$ be the set of all other vertices of $P$. It is the union of $S\times X$,
+$A\times T$ and $A\times X$, so $|Q|=2sq+2tp+4pq$. The vertices in $\{b_0\}\times X$ and in $A\times\{y_0\}$ get the weight $1$,
+those in $S_0\times X$ and in $A\times T_0$ the weight $\frac12$, and those in $A\times X$ the weight $0$. The weight $w(C)$ of
+a set $C\subseteq Q$ is the sum of the weights of its elements. In particular,
+\begin{equation}\label{eq:wQ}
+  w(Q)=2q+2p+2kq+2lp=sq+tp+p+q .
+\end{equation}
+Let $D(C)$ be the number of vertices in $S\times T$ that have no neighbor in $C$.
+
+\begin{lemma}\label{lem:light}
+\begin{enumerate}
+\item[(a)] We have $D(\{u\})\ge\min\{sl,tk\}$ for every $u\in Q$.
+\item[(b)] Let $C\subseteq Q$ be independent with $|C|\ge2$ and $w(C)<1$. Then $D(C)\ge\min\{\mu\nu,k,l\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $u=(b,x)$ with $b\in S$ and $x\in X$. A vertex $(b',y)$ in $S\times T$ is not adjacent to $u$ if and only if $y\perp x$,
+because $b\simeq b'$. There are $l$ such $y$ in $T$, so $D(\{u\})=sl$. In the same way $D(\{u\})=tk$ for $u\in A\times T$. Let
+$u=(a,x)$ with $a\in A$ and $x\in X$. A vertex $(b,y)$ in $S\times T$ is not adjacent to $u$ if and only if exactly one of
+$b\sim a$ and $y\sim x$ is true. Since $a$ has $k+1$ neighbors in $S$ and $x$ has $l+1$ neighbors in $T$, we get
+$D(\{u\})=(k+1)l+k(l+1)=sl+k$.
+
+(b) Whether a vertex $(b,y)$ in $S_0\times T_0$ has a neighbor in $C$ depends only on the type $\sigma$ of $b$ and the type
+$\tau$ of $y$. If there is no neighbor for some pair $(\sigma,\tau)$, then $D(C)\ge\mu\nu$. So we assume that every vertex in
+$S_0\times T_0$ has a neighbor in $C$.
+
+We calculate modulo $2$. A vertex $(b,y)$ with the types $\sigma$ and $\tau$ is not adjacent
+\begin{itemize}
+\item to $(a_i^e,x_j^f)$ if and only if $\sigma_i+\tau_j=e+f+1$, because exactly one of $\sigma_i=e$ and $\tau_j=f$ has to be
+true,
+\item to $(b',x_j^f)$ with $b'\in S$ if and only if $\tau_j=f+1$,
+\item to $(a_i^e,y')$ with $y'\in T$ if and only if $\sigma_i=e+1$.
+\end{itemize}
+So $(b,y)$ has no neighbor in $C$ if and only if $\sigma$ and $\tau$ solve a system of linear equations over the field with two
+elements, with one equation for each element of $C$. By assumption this system has no solution. We draw it as a multigraph $M$
+with the vertices $0,\sigma_1,\dots,\sigma_p,\tau_1,\dots,\tau_q$. An equation $\sigma_i+\tau_j=c$ gives an edge between
+$\sigma_i$ and $\tau_j$ with the label $c$, and an equation $\sigma_i=c$ or $\tau_j=c$ gives an edge between $0$ and $\sigma_i$
+or $\tau_j$ with the label $c$. Suppose that in every cycle of $M$ the sum of the labels is $0$, where two parallel edges are
+also a cycle. Then we can solve the system. We give the value $0$ to the vertex $0$ and to one vertex in each of the other
+components, and find the other values along a spanning forest. Every other edge closes a cycle with edges of the forest, so its
+equation holds, too. We conclude that $M$ has a cycle $Z$ whose labels have the sum $1$.
+
+Since $w(C)<1$, at most one element of $C$ is not in $A\times X$. So the vertex $0$ has at most one edge in $M$, and it is not
+on $Z$. Hence $Z$ runs through $\sigma_{i_1},\tau_{j_1},\sigma_{i_2},\tau_{j_2},\dots,\sigma_{i_r},\tau_{j_r}$ and back to
+$\sigma_{i_1}$, where $i_1,\dots,i_r$ are different and $j_1,\dots,j_r$ are different.
+
+Let $r\ge2$. At every vertex $\tau_j$ on $Z$ there are two edges of $Z$. They come from two elements $(a_i^e,x_j^f)$ and
+$(a_n^g,x_j^h)$ of $C$ with $i\ne n$. These are not adjacent, so exactly one of $a_i^e\simeq a_n^g$ and $x_j^f\simeq x_j^h$ is
+true. The first one means $e\ne g$ and the second one $f=h$. So $e+g=f+h$, and the labels $e+f+1$ and $g+h+1$ of the two edges
+are equal. The edges of $Z$ consist of $r$ such pairs, one for each $\tau_j$ on $Z$. So the sum of the labels is $0$, a
+contradiction.
+
+Let $r=1$. Then $C$ contains two elements $(a_i^e,x_j^f)$ and $(a_i^g,x_j^h)$ with $e+f\ne g+h$. So either $e=g$ and $f\ne h$,
+or $e\ne g$ and $f=h$, and $C$ contains $\{a\}\times X_j$ with $a\in A$ or $A_i\times\{x\}$ with $x\in X$. By symmetry we can
+assume the first case. Suppose that $C$ has another element $(v,z)$. It is adjacent neither to $(a,x_j^0)$ nor to $(a,x_j^1)$.
+So the statements $z\simeq x_j^0$ and $z\simeq x_j^1$ are both false if $v\simeq a$, and both true if not. By \eqref{eq:one} for
+$H$ this gives $z=y_0$. Since $(v,z)\in Q$, we have $v\in A$, and $(v,z)$ has the weight $1$, a contradiction. So
+$C=\{a\}\times X_j$. Now let $b$ be one of the $k$ vertices in $S_0$ with $b\perp a$. Since $y_0$ is adjacent to both elements
+of $X_j$, the vertex $(b,y_0)$ has no neighbor in $C$. So $D(C)\ge k$. In the other case we get $D(C)\ge l$.
+\end{proof}
+
+\subsection{The upper bound}
+
+\begin{theorem}\label{thm:eqv}
+Let $p,q\ge2$, let $G$ be of the kind $(p,k,\mu)$ and $H$ of the kind $(q,l,\nu)$, and let $d=\min\{\mu\nu,k,l\}$. If $d>2pq$,
+then
+\[
+  \psi(G\eqv H)\le(s+p)(t+q)-\min\bigl\{pq-p-q,\ \tfrac12d-pq\bigr\},
+\]
+where $s=2k+1$ and $t=2l+1$. By \eqref{eq:psiG} we have $(s+p)(t+q)\le\psi(G)\,\psi(H)$.
+\end{theorem}
+
+\begin{proof}
+Take a complete coloring of $P$ with $\psi(P)$ classes. The $st$ vertices of the clique $S\times T$ are in different classes.
+Let $C_1,\dots,C_N$ be the other classes. They are subsets of $Q$, and $\psi(P)=st+N$. Let $Y$ be the set of all vertices in $Q$
+that are in the first $st$ classes. We claim that
+\begin{equation}\label{eq:Y}
+  |Y|\ge D(C_i)\qquad\text{for }i=1,\dots,N.
+\end{equation}
+Let $(b,y)\in S\times T$ have no neighbor in $C_i$. The class of $(b,y)$ is joined to $C_i$ by an edge, so it contains a vertex
+besides $(b,y)$, and this vertex is in $Q$. Different vertices of $S\times T$ are in different classes. This proves
+\eqref{eq:Y}.
+
+If all classes $C_i$ have at least the weight $1$, then \eqref{eq:wQ} gives $N\le w(Q)=sq+tp+p+q$, and so
+$\psi(P)\le(s+p)(t+q)-(pq-p-q)$.
+
+Now suppose that some class $C_i$ has a smaller weight. None of the classes $C_1,\dots,C_N$ consists of only one vertex.
+Otherwise \eqref{eq:Y} and Lemma~\ref{lem:light}(a) would give $|Q|\ge|Y|\ge\min\{sl,tk\}$, but we show below that this is
+false. So all of them have at least two elements, and \eqref{eq:Y} and Lemma~\ref{lem:light}(b) give $|Y|\ge d$. Hence
+$N\le\frac12(|Q|-d)=sq+tp+2pq-\frac12d$, and $\psi(P)\le(s+p)(t+q)-(\frac12d-pq)$.
+
+It remains to show that $\min\{sl,tk\}>|Q|$. By symmetry it is enough to look at $sl$. We have $k,l\ge2pq+1$, so
+$s-4p\ge4p(q-1)+3$ and $l-2q\ge2q(p-1)+1$. With $t=2l+1$ we get
+\[
+  sl-|Q|=(s-4p)(l-2q)-12pq-2p\ge\bigl(4p(q-1)+3\bigr)\bigl(2q(p-1)+1\bigr)-12pq-2p .
+\]
+Since $(p-1)(q-1)\ge1$, $q-1\ge\frac q2$ and $p-1\ge\frac p2$, the product on the right side is at least $8pq+2pq+3pq+3$. So
+$sl-|Q|\ge pq-2p+3>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:eqv}
+Let $G$ be the graph with $p=3$ in which each of the eight types occurs exactly five times. It has $47$ vertices,
+$\psi(G)\ge44$, and $\psi(G\eqv G)\le1935<44^2$.
+\end{corollary}
+
+\begin{proof}
+The graph is of the kind $(3,20,5)$. So $s=41$ and $d=20>18$, and Theorem~\ref{thm:eqv} gives
+$\psi(G\eqv G)\le44^2-\min\{3,1\}$. In numbers: the clique $S\times S$ has $1681$ vertices, $|Q|=528$ and $w(Q)=252$. A class of
+$Q$ with only one vertex would need $|Y|\ge820$. So there are at most $252$ classes in $Q$, or there is one of weight less than
+$1$, $|Y|\ge20$, and there are at most $\frac12(528-20)=254$ classes.
+\end{proof}
+
+\begin{remark}\label{rem:eqv}
+Fewer vertices suffice. Let $G$ be the graph with $p=2$ in which the types $(0,0)$ and $(1,1)$ occur seven times and the other
+two types six times, and let $H$ be the graph with $p=3$ in which the types $(0,0,0)$ and $(1,1,1)$ occur four times and the
+other six types three times. They are of the kinds $(2,13,6)$ and $(3,13,3)$ and have $31$ and $33$ vertices. Here $s=t=27$ and
+$d=13>12$, so $\psi(G\eqv H)\le29\cdot30-\frac12$. Hence $\psi(G\eqv H)\le869$, but $\psi(G)\,\psi(H)\ge870$.
+
+The difference is not bounded. If $p=q$ and every type occurs $m$ times in $G$ and in $H$, then $d=\min\{m^2,2^{p-1}m\}$. For
+large $m$ Theorem~\ref{thm:eqv} gives $\psi(G)\,\psi(H)-\psi(G\eqv H)\ge p^2-2p$.
+\end{remark}
+
+\section{Upper irredundance of the co-direct product}\label{sec:IRcod}
+
+\begin{theorem}\label{thm:IRcod}
+We have $\IR(G\cod H)\le\IR(G)+\IR(H)$ for all graphs $G$ and $H$. If $G$ or $H$ is complete, then $\IR(G\cod H)=1$. In all
+cases $\IR(G\cod H)\le\IR(G)\,\IR(H)$.
+\end{theorem}
+
+\begin{proof}
+Let $D=\{(a_1,x_1),\dots,(a_k,x_k)\}$ be an irredundant set of $G\cod H$ with $k$ elements, and let $(b_i,y_i)$ be a private
+neighbor of $(a_i,x_i)$. For $j\ne i$ the vertex $(b_i,y_i)$ is neither equal nor adjacent to $(a_j,x_j)$, so $b_i\perp a_j$ and
+$y_i\perp x_j$. But it is equal or adjacent to $(a_i,x_i)$, so $b_i\simeq a_i$ or $y_i\simeq x_i$. Let $I$ be the set of all $i$
+with $b_i\simeq a_i$. For $i\in I$ the vertex $b_i$ lies in $N[a_i]$, but not in $N[a_j]$ for any $j\ne i$. So the vertices
+$a_i$ with $i\in I$ are different and form an irredundant set of $G$. Hence $|I|\le\IR(G)$. In the same way the vertices $x_i$
+with $i\notin I$ form an irredundant set of $H$. So $k\le\IR(G)+\IR(H)$.
+
+If $G$ or $H$ is complete, then so is $G\cod H$, and $\IR(G\cod H)=1$. If neither is complete, then $\IR(G)$ and $\IR(H)$ are at
+least $2$, because two nonadjacent vertices form an irredundant set. So $\IR(G)+\IR(H)\le\IR(G)\,\IR(H)$.
+\end{proof}
+
+Both bounds are attained. Let $G$ consist of two triangles $a_1a_2a_3$ and $b_1b_2b_3$ and of the edges $a_1b_1$ and $a_2b_2$.
+In $G\cod G$ the set $\{(a_1,a_3),(a_2,a_3),(a_3,a_1),(a_3,a_2)\}$ is irredundant. Private neighbors are $(b_1,b_3)$,
+$(b_2,b_3)$, $(b_3,b_1)$ and $(b_3,b_2)$. But $\IR(G)=2$. To see this, let $D$ be an irredundant set with two elements in one
+triangle, say in the first one. Their private neighbors are in the second triangle, so the two elements are $a_1$ and $a_2$,
+with the private neighbors $b_1$ and $b_2$. Then no vertex of the second triangle is in $D$. The vertex $a_3$ is not in $D$
+either, because it would have no private neighbor. So $D$ has only these two elements.
+
+\section{Upper irredundance of the disjunction}\label{sec:dis}
+
+In $G\dis H$ two vertices $(a,x)$ and $(b,y)$ are adjacent if and only if $a\sim b$ or $x\sim y$.
+
+\begin{theorem}\label{thm:dis}
+We have $\IR(G\dis H)\le\IR(G)\,\IR(H)$ for all graphs $G$ and $H$.
+\end{theorem}
+
+For the proof let $D=\{d_1,\dots,d_k\}$ be an irredundant set of $G\dis H$ with $k$ elements, $d_i=(a_i,x_i)$. Let
+$A=\{a_1,\dots,a_k\}$ and $X=\{x_1,\dots,x_k\}$. We write $g=\IR(G)$ and $h=\IR(H)$ and have to show that $k\le gh$. We write
+$a\not\sim b$ if $a$ and $b$ are not adjacent. They can be equal then.
+
+\subsection{Three kinds of indices}
+
+Let $I_0$ be the set of all $i$ for which $d_i$ has no neighbor in $D$. If $i\notin I_0$, then $d_i$ is not its own private
+neighbor. So it has a private neighbor $p_i=(b_i,y_i)$ with $p_i\sim d_i$, that is, with $b_i\sim a_i$ or $y_i\sim x_i$. Let
+$I_1$ be the set of all $i\notin I_0$ for which there is such a $p_i$ with $b_i\sim a_i$. In this case we choose $p_i$ in this
+way. Let $I_2$ be the set of all other indices. For $i\in I_2$ we have $y_i\sim x_i$ and $b_i\not\sim a_i$.
+
+Let $i\notin I_0$ and $j\ne i$. Since $p_i$ is not in $N[d_j]$, we have
+\begin{equation}\label{eq:priv}
+  b_i\not\sim a_j,\qquad y_i\not\sim x_j,\qquad p_i\ne d_j\qquad\text{for all $j\ne i$.}
+\end{equation}
+This has the following consequences.
+\begin{align}
+  &\text{If $i\in I_1$, then $a_j\ne a_i$ for all $j\ne i$. If $i\in I_2$, then $x_j\ne x_i$ for all $j\ne i$.}\label{eq:diff}\\
+  &\text{If $i\in I_2$, then $b_i$ is adjacent to no element of $A$.}\label{eq:noA}\\
+  &\text{If $i\in I_0$, then $a_i$ is adjacent to no element of $A$, and $x_i$ to no element of $X$.}\label{eq:iso}
+\end{align}
+Let $A_0$ and $X_0$ be the sets of all $a_i$ and of all $x_i$ with $i\in I_0$, and let $\alpha=|A_0|$ and $\xi=|X_0|$. Then
+$|I_0|\le\alpha\xi$. Let $A_1$ be the set of all $a_i$ with $i\in I_1$, and $X_2$ the set of all $x_i$ with $i\in I_2$. By
+\eqref{eq:diff} we have $|A_1|=|I_1|$ and $|X_2|=|I_2|$, and $A_1\cap A_0=X_2\cap X_0=\emptyset$.
+
+\subsection{Pairs}
+
+Call an index $i\in I_1$ \emph{bad} if $b_i\in A_1$. Then $b_i=a_j$ for exactly one $j\in I_1$, and $j\ne i$. By \eqref{eq:priv}
+the vertex $a_i$ is the only neighbor of $a_j=b_i$ in $A$. If $j$ is bad, too, then $b_j$ is a neighbor of $a_j$ in $A$, so
+$b_j=a_i$. We join every bad $i$ to its $j$. Then $i$ determines $j$, and $j$ determines $i$, and by the last remark the sets
+$\{i,j\}$ are pairwise disjoint. Let $w$ be their number. In each of these pairs we fix an order $(i,j)$ with $b_i=a_j$, and we
+call $i$ the first and $j$ the second index. Let $M$ be the set of the $w$ vertices $a_j$ for the second indices $j$. The
+$q=|I_1|-2w$ indices in $I_1$ that are in no pair are called single. If $t\in I_1$ is single, then $b_t\notin A_1$. We note that
+\begin{equation}\label{eq:M}
+  \begin{gathered}
+  \text{the vertices in $M$ are pairwise nonadjacent, each of them has a neighbor in $A$,}\\
+  \text{and each of them is $b_i$ for some $i\in I_1$.}
+  \end{gathered}
+\end{equation}
+
+In the same way we call $l\in I_2$ bad if $y_l\in X_2$. This gives $w'$ disjoint pairs $(l,m)$ of indices in $I_2$ with
+$y_l=x_m$, the set $M'$ of the $w'$ vertices $x_m$ for the second indices $m$, and $q'=|I_2|-2w'$ single indices $t$, for which
+$y_t\notin X_2$. The analog of \eqref{eq:M} holds for $M'$, $X$ and the vertices $y_l$ with $l\in I_2$. Altogether
+\begin{equation}\label{eq:k}
+  k\le\alpha\xi+(2w+q)+(2w'+q').
+\end{equation}
+
+\subsection{Irredundant sets in the factors}
+
+\begin{lemma}\label{lem:bounds}
+\begin{enumerate}
+\item[(G1)] $g\ge\alpha+w+q$.
+\item[(H1)] $h\ge\xi+w'+q'$.
+\item[(G2)] If $w'\ge1$, then $g\ge w+2$.
+\item[(H2)] If $w\ge1$, then $h\ge w'+2$.
+\item[(G3)] If $I_2\ne\emptyset$ and $q\le1$, then $g\ge w+q+1$.
+\item[(H3)] If $I_1\ne\emptyset$ and $q'\le1$, then $h\ge w'+q'+1$, except possibly if $w=0$ and $q=q'=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(G1) We show that $S=A_0\cup(A_1\setminus M)$ is irredundant. It has $\alpha+(2w+q)-w$ elements. A vertex in $A_0$ is adjacent
+to no vertex in $A$, so it is its own private neighbor. Let $(i,j)$ be a pair. The vertex $b_i=a_j\in M$ is not in $S$, and
+$a_i$ is its only neighbor in $A$. So it is a private neighbor of $a_i$. Let $t\in I_1$ be single. Then $a_t$ is the only
+neighbor of $b_t$ in $A$. The vertex $b_t$ is not in $A_1$. It is not in $A_0$ either, because it has a neighbor in $A$. So it
+is a private neighbor of $a_t$.
+
+(H1) In the same way $X_0\cup(X_2\setminus M')$ is irredundant.
+
+For the other parts we use that independent sets are irredundant.
+
+(G2) Let $(l,m)$ be a pair in $I_2$. We show that $M\cup\{a_m,b_l\}$ is an independent set with $w+2$ elements. We have
+$p_l=(b_l,x_m)$ and $d_m=(a_m,x_m)$. So \eqref{eq:priv} gives $b_l\ne a_m$ and $b_l\not\sim a_m$. The vertex $a_m$ is not in $M$
+by \eqref{eq:diff}, and it is adjacent to no vertex in $M$ by \eqref{eq:M} and \eqref{eq:priv}. By \eqref{eq:noA} the vertex
+$b_l$ has no neighbor in $A$. So it has no neighbor in $M$, and it is not in $M$ by \eqref{eq:M}.
+
+(H2) Let $(i,j)$ be a pair in $I_1$. We show that $M'\cup\{x_j,y_i\}$ is an independent set with $w'+2$ elements. We have
+$p_i=(a_j,y_i)$ and $d_j=(a_j,x_j)$. So \eqref{eq:priv} gives $y_i\ne x_j$ and $y_i\not\sim x_j$. The vertex $x_j$ is not in
+$M'$ by \eqref{eq:diff}, and by \eqref{eq:priv} it is not adjacent to the vertices $y_l$ with $l\in I_2$, which include those in
+$M'$. Also by \eqref{eq:priv} the vertex $y_i$ is not adjacent to any $x_m$ with $m\in I_2$. So it has no neighbor in $M'$, and
+it is not in $M'$, because every vertex in $M'$ is adjacent to some $x_l$ with $l\in I_2$.
+
+(G3) Let $l\in I_2$. As in (G2) for $a_m$, the vertex $a_l$ is not in $M$ and has no neighbor in $M$. So $M\cup\{a_l\}$ is
+independent, which is the claim for $q=0$. Let $q=1$, and let $t$ be the single index in $I_1$. The vertices $a_t$, $b_t$ and
+$b_l$ have no neighbor in $M$ either: for $a_t$ and $b_t$ this follows from \eqref{eq:M} and \eqref{eq:priv}, for $b_l$ from
+\eqref{eq:noA}. They are not in $M$, because $t$ is single, and $b_l$ has no neighbor in $A$. If $a_l\ne b_t$, then
+$a_l\perp b_t$ by \eqref{eq:priv}, and $M\cup\{a_l,b_t\}$ is independent with $w+2$ elements. Let $a_l=b_t$. Then $a_t\sim a_l$.
+By \eqref{eq:noA} the vertex $b_l$ is adjacent neither to $a_t$ nor to $a_l$, so in particular $b_l\ne a_t$. Hence
+$M\cup\{a_t,b_l\}$ is independent with $w+2$ elements.
+
+(H3) Let $i\in I_1$. By \eqref{eq:diff} the vertex $x_i$ is not in $X_2$, and by \eqref{eq:priv} it is not adjacent to any $y_l$
+with $l\in I_2$. So $M'\cup\{x_i\}$ is independent, which is the claim for $q'=0$. Let $q'=1$, and let $t$ be the single index
+in $I_2$. If $w\ge1$, the claim is (H2). So let $w=0$. We have to find an independent set with $w'+2$ elements if $q\ge2$. The
+vertices $x_i$, $y_i$, $x_t$ and $y_t$ are not in $M'$ and have no neighbor in $M'$. For $x_i$ we have just seen this, for $y_i$
+see (H2). The vertices $x_t$ and $y_t$ are not in $M'$, because $t$ is single, and they have no neighbor in $M'$ by
+\eqref{eq:priv}. If $x_i\ne y_t$, then $x_i\perp y_t$ by \eqref{eq:priv}, and we can take $M'\cup\{x_i,y_t\}$. If $y_i\ne x_t$,
+then $y_i\perp x_t$ by \eqref{eq:priv}, and we can take $M'\cup\{y_i,x_t\}$. If neither is the case for any $i\in I_1$, then
+$x_i=y_t$ and $y_i=x_t$ for all $i\in I_1$. For two different $i,j\in I_1$ this gives $y_i=x_t\sim y_t=x_j$, which contradicts
+\eqref{eq:priv}. So $|I_1|=1$, and since $w=0$, we have $q=1$.
+\end{proof}
+
+\subsection{The count}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dis}]
+\emph{Case A: $I_0\ne\emptyset$.} Let $u=\alpha+q$ and $u'=\xi+q'$. Both are at least $1$. Let $U=u$ if $w'=0$ and
+$U=\max\{u,2\}$ if $w'\ge1$. Let $U'=u'$ if $w=0$ and $U'=\max\{u',2\}$ if $w\ge1$. By (G1), (G2), (H1) and (H2) we have
+$g\ge w+U$ and $h\ge w'+U'$. So
+\[
+  gh\ge wU'+w'U+UU'\ge2w+2w'+uu'.
+\]
+Since $\alpha,\xi\ge1$, we have $uu'=(\alpha+q)(\xi+q')\ge\alpha\xi+q+q'$. Now \eqref{eq:k} gives $gh\ge k$.
+
+\emph{Case B: $I_0=\emptyset$.} Then $k=s+r$ with $s=|I_1|=2w+q$ and $r=|I_2|=2w'+q'$.
+
+If $r=0$, then $k=2w+q$, and $g\ge w+q$ by (G1). For $w=0$ this is enough. For $w\ge1$ we have $h\ge2$ by (H2), and
+$gh\ge2w+2q\ge k$. The case $s=0$ is the same with (H1) and (G2).
+
+Let $s,r\ge1$. We put $S=\lceil s/2\rceil$ and $R=\lceil r/2\rceil$. Then $g\ge S+1$. For $q\le1$ this is (G3), since $S=w+q$.
+For $q\ge2$ it follows from (G1), since $S=w+\lceil q/2\rceil\le w+q-1$. In the same way (H3) and (H1) give $h\ge R+1$, except
+possibly if $w=0$ and $q=q'=1$. If $h\ge R+1$, then
+\[
+  gh\ge(S+1)(R+1)=2S+2R+(S-1)(R-1)\ge s+r=k .
+\]
+In the exceptional case we have $s=1$ and $r=2w'+1$. Then $g\ge2$ by (G3) and $h\ge w'+1$ by (H1), and $gh\ge2w'+2=k$.
+\end{proof}
+
+\section{Lower irredundance of Cartesian products}\label{sec:ir}
+
+\subsection{Maximal irredundant sets}
+
+Let $D$ be a set of vertices of a graph. The elements of $N[v]\cap D$ are the \emph{dominators} of the vertex $v$. A vertex
+without dominators is called \emph{undominated}. Let $\pn(d)$ be the set of the private neighbors of $d\in D$, that is, of the
+vertices whose only dominator is $d$. We say that a vertex $v\notin D$ \emph{kills} $d\in D$ if $\pn(d)\subseteq N[v]$.
+
+\begin{lemma}\label{lem:kill}
+Let $D$ be an irredundant set. Then $D$ is a maximal irredundant set if and only if every vertex $v\notin D$ for which $N[v]$
+contains an undominated vertex kills some element of $D$.
+\end{lemma}
+
+\begin{proof}
+Subsets of irredundant sets are irredundant. So $D$ is maximal if and only if $D\cup\{v\}$ is not irredundant for all
+$v\notin D$. In the set $D\cup\{v\}$ the private neighbors of $v$ are the undominated vertices in $N[v]$, and the private
+neighbors of $d\in D$ are the elements of $\pn(d)\setminus N[v]$.
+\end{proof}
+
+The \emph{corona} of a graph $A$ is the graph that we get if we add to every vertex $v$ of $A$ a new vertex $v'$, its leaf,
+which is joined to $v$ only.
+
+\begin{lemma}\label{lem:corona}
+Let $G$ be the corona of a graph with $n$ vertices. Then every maximal irredundant set of $G$ has exactly $n$ elements. So all
+six numbers in \eqref{eq:chain} are equal to $n$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be a maximal irredundant set of $G$. If $D$ contains $v$ and its leaf $v'$, then $v'$ has no private neighbor, because
+$N[v']=\{v,v'\}\subseteq N[v]$. So $D$ contains at most one of them.
+
+Suppose that $D$ contains neither $v$ nor $v'$. Then $v'$ is undominated. By Lemma~\ref{lem:kill} it kills some $d\in D$, so
+$\pn(d)\subseteq\{v,v'\}$. Since $v'$ is undominated, $\pn(d)=\{v\}$. So $d$ is a neighbor of $v$ different from $v'$, and it is
+not a leaf. Its leaf $d'$ is not a private neighbor of $d$, although $d'\in N[d]$. So $d'$ has another dominator than $d$. This
+can only be $d'$ itself. But $D$ does not contain both $d$ and $d'$, a contradiction. So $D$ contains exactly one vertex of each
+of the $n$ sets $\{v,v'\}$.
+\end{proof}
+
+\subsection{Cells}
+
+Let $G$ and $H$ be the coronas of two graphs $A$ and $B$. For $a\in V(A)$ and $b\in V(B)$ we write
+\[
+  X(a,b)=(a,b),\quad R(a,b)=(a,b'),\quad C(a,b)=(a',b),\quad K(a,b)=(a',b').
+\]
+These four vertices of $G\car H$ form the \emph{cell} $(a,b)$ in the row $a$ and the column $b$. They form a $4$-cycle with the
+edges $XR$, $RK$, $KC$ and $CX$. The other edges of $G\car H$ are
+\begin{itemize}
+\item $X(a,b)X(c,b)$ and $R(a,b)R(c,b)$ for every edge $ac$ of $A$ and every $b$,
+\item $X(a,b)X(a,e)$ and $C(a,b)C(a,e)$ for every edge $be$ of $B$ and every $a$.
+\end{itemize}
+So $K(a,b)$ has only the neighbors $R(a,b)$ and $C(a,b)$. Outside its cell $R(a,b)$ is joined only to vertices $R$ in the same
+column, and $C(a,b)$ only to vertices $C$ in the same row. We describe a set $D$ of vertices by a table that shows for every
+cell the letters of its vertices in $D$.
+
+\subsection{The counterexample}
+
+Let $A$ be the graph with the vertices $p,q,r,y,z,s,t$ in which all pairs are adjacent except $p,z$ and $q,y$. So $A$ is $K_7$
+without two disjoint edges. Let $B$ be the $4$-cycle with the vertices $0,1,2,3$ in this order.
+
+\begin{theorem}\label{thm:ir}
+Let $G$ and $H$ be the coronas of $A$ and $B$. They are connected and have $14$ and $8$ vertices, $\ir(G)=7$ and $\ir(H)=4$, but
+$\ir(G\car H)\le26<28$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.92]
+  % four columns of cells, a cell is 0.8 wide and 0.5 high; X lower left, R lower right, C upper left, K upper right
+  \foreach \row/\lab in {6/p, 5/q, 4/r, 3/y, 2/z, 1/s, 0/t} {
+    \node at (-0.65,\row+0.25) {$\lab$};
+    \foreach \col in {0,2,4,6} {
+      \draw[black!55] (\col,\row) rectangle (\col+0.8,\row+0.5);
+      \draw[fill=white] (\col,\row) circle (0.07);
+      \draw[fill=white] (\col+0.8,\row) circle (0.07);
+      \draw[fill=white] (\col,\row+0.5) circle (0.07);
+      \draw[fill=white] (\col+0.8,\row+0.5) circle (0.07);
+    }
+  }
+  \foreach \col/\lab in {0/0, 2/1, 4/2, 6/3} {\node at (\col+0.4,7.1) {$\lab$};}
+  % the 26 elements of D
+  \foreach \hx/\hy in {0.8/6, 0/6.5, 4/6.5, 2.8/5, 2/5.5, 6/5.5, 4.8/4, 4/4.5, 6.8/4, 6/4.5, 0.8/3, 2/3.5, 4.8/3, 6.8/3.5,
+      0/2.5, 2.8/2, 4.8/2.5, 6.8/2, 0/1, 2/1, 4/1, 6/1, 0/0, 2/0, 4/0, 6/0} {\fill (\hx,\hy) circle (0.11);}
+  % the undominated vertices
+  \foreach \hx/\hy in {2.8/6.5, 6.8/6.5, 0.8/5.5, 4.8/5.5, 0.8/4.5, 2.8/4.5, 0.8/1.5, 2.8/1.5, 4.8/1.5, 6.8/1.5,
+      0.8/0.5, 2.8/0.5, 4.8/0.5, 6.8/0.5} {\draw[thick,fill=white] (\hx-0.1,\hy-0.1) rectangle (\hx+0.1,\hy+0.1);}
+  % the two pairs of rows that are not joined
+  \draw[dashed] (-0.95,6.25) .. controls (-2.2,5.6) and (-2.2,2.9) .. (-0.95,2.25);
+  \draw[dashed] (-0.95,5.25) .. controls (-1.6,4.8) and (-1.6,3.7) .. (-0.95,3.25);
+  % right: one cell with names, and the table of D
+  \begin{scope}[shift={(9.1,4.9)}]
+    \draw[black!55] (0,0) rectangle (1.6,1);
+    \foreach \hx/\hy in {0/0, 1.6/0, 0/1, 1.6/1} {\draw[fill=white] (\hx,\hy) circle (0.07);}
+    \node[below] at (0,-0.05) {\small $X$};
+    \node[below] at (1.6,-0.05) {\small $R$};
+    \node[above] at (0,1.05) {\small $C$};
+    \node[above] at (1.6,1.05) {\small $K$};
+  \end{scope}
+  \foreach \hy/\lab/\ca/\cb/\cc/\cd in {3.2/{}/0/1/2/3, 2.7/p/RC/\cdot/C/\cdot, 2.25/q/\cdot/RC/\cdot/C, 1.8/r/\cdot/\cdot/RC/RC,
+      1.35/y/R/C/R/K, 0.9/z/C/R/K/R, 0.45/s/X/X/X/X, 0/t/X/X/X/X} {
+    \node at (8.3,\hy) {\small $\lab$};
+    \node at (9,\hy) {\small $\ca$};
+    \node at (9.7,\hy) {\small $\cb$};
+    \node at (10.4,\hy) {\small $\cc$};
+    \node at (11.1,\hy) {\small $\cd$};
+  }
+  \draw (8.05,2.95) -- (11.45,2.95);
+  \draw (8.58,3.4) -- (8.58,-0.2);
+\end{tikzpicture}
+\caption{The set $D$ in $G\car H$ (black), and its table. The squares are the undominated vertices. The edges between different
+cells are not drawn. The vertices $X$ and $R$ are joined to the vertices with the same letter in the same column and another
+row, except for the two pairs of rows with a dashed line. The vertices $X$ and $C$ are joined to those with the same letter in
+the same row and a neighboring column, where the columns $3$ and $0$ are neighbors.}
+\label{fig:ir}
+\end{figure}
+
+\begin{proof}
+By Lemma~\ref{lem:corona} we have $\ir(G)=7$ and $\ir(H)=4$. Let $D$ be the set of $26$ vertices that is given by
+Figure~\ref{fig:ir} and by the table in it. We show that $D$ is a maximal irredundant set.
+
+\emph{Dominators.} Every $X(a,b)$ has the two dominators $X(s,b)$ and $X(t,b)$. The dominators of $K(a,b)$ are the vertices $R$,
+$C$ and $K$ of its cell that are in $D$. Table~\ref{tab:dom} shows the dominators of the other vertices. For $R(a,b)$ it lists
+all rows $c$ with $R(c,b)\in D$ and $c\simeq a$, and for $C(a,b)$ all columns $e$ with $C(a,e)\in D$ and $e\simeq b$. The letter
+$X$ or $K$ in the table stands for the vertex $X(a,b)$ or $K(a,b)$ of the same cell. We see that only vertices $K$ are
+undominated, namely those in the six empty cells and in the rows $s$ and $t$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cccc@{\qquad\qquad}c|cccc}
+$R$ & $0$ & $1$ & $2$ & $3$ & $C$ & $0$ & $1$ & $2$ & $3$\\
+\hline
+$p$ & $p,y$ & $q$ & $r,y$ & $r$ & $p$ & $0$ & $0,2$ & $2$ & $0,2$\\
+$q$ & $p$ & $q,z$ & $r$ & $r,z$ & $q$ & $1,3$ & $1$ & $1,3$ & $3$\\
+$r$ & $p,y$ & $q,z$ & $r,y$ & $r,z$ & $r$ & $3$ & $2$ & $2,3$ & $2,3$\\
+$y$ & $p,y$ & $z$ & $r,y$ & $r,z,K$ & $y$ & $1$ & $1$ & $1$ & $K$\\
+$z$ & $y$ & $q,z$ & $r,y,K$ & $r,z$ & $z$ & $0$ & $0$ & $K$ & $0$\\
+$s$, $t$ & $p,y,X$ & $q,z,X$ & $r,y,X$ & $r,z,X$ & $s$, $t$ & $X$ & $X$ & $X$ & $X$
+\end{tabular}
+\caption{The dominators of $R(a,b)$ and of $C(a,b)$ in the proof of Theorem~\ref{thm:ir}.}
+\label{tab:dom}
+\end{table}
+
+\emph{Private neighbors.} The places in Table~\ref{tab:dom} with a single entry belong to private neighbors. In a cell with the
+entry $RC$ the vertex $K$ has two dominators, and in the rows $s$ and $t$ it has none. So
+\begin{gather*}
+  \pn(R(p,0))=\{R(q,0)\},\quad\pn(R(q,1))=\{R(p,1)\},\quad\pn(R(r,2))=\{R(q,2)\},\\
+  \pn(R(r,3))=\{R(p,3)\},\quad\pn(C(p,0))=\{C(p,0)\},\quad\pn(C(q,1))=\{C(q,1)\},\\
+  \pn(C(r,2))=\{C(r,1)\},\quad\pn(C(r,3))=\{C(r,0)\},\quad\pn(X(a,b))=\{C(a,b)\}
+\end{gather*}
+for $a\in\{s,t\}$ and all $b$. The other ten elements of $D$ are $C(p,2)$, $C(q,3)$ and the eight in the rows $y$ and $z$. Each
+of them is the only element of $D$ in its cell and has the vertex $K$ of this cell as a private neighbor. So $D$ is irredundant.
+
+\emph{$D$ is maximal.} We use Lemma~\ref{lem:kill}. The vertices $v\notin D$ for which $N[v]$ contains an undominated vertex are
+the vertices $K$, $R$ and $C$ of the empty cells and of the cells in the rows $s$ and $t$. All of them kill an element of $D$:
+\[
+\begin{array}{c|cccccc|c}
+ & (p,1) & (p,3) & (q,0) & (q,2) & (r,0) & (r,1) & (a,b),\ a\in\{s,t\}\\
+\hline
+K & R(q,1) & R(r,3) & R(p,0) & R(r,2) & C(r,3) & C(r,2) & X(a,b)\\
+R & R(q,1) & R(r,3) & R(p,0) & R(r,2) & R(p,0) & R(q,1) & R(p,0),R(q,1),R(r,2),R(r,3)\\
+C & C(p,0) & C(p,0) & C(q,1) & C(q,1) & C(r,3) & C(r,2) & X(a,b)
+\end{array}
+\]
+In the last column the four entries for $R(a,b)$ belong to $b=0,1,2,3$. To check an entry one looks at the private neighbors
+above. For example, $R(p,1)$ is the only private neighbor of $R(q,1)$, and it is equal or adjacent to $K(p,1)$, $R(p,1)$ and
+$R(r,1)$. The vertex $C(p,0)$ is adjacent to $C(p,1)$ and $C(p,3)$, and the vertices $R(s,b)$ and $R(t,b)$ are adjacent to all
+other vertices $R$ in the column $b$.
+\end{proof}
+
+In this example $\gamma(G\car H)\ge28$, because the closed neighborhoods of the $7$ leaves of $G$ are disjoint. Jacobson and
+Kinch \cite{JK} proved that $\gamma(G\car H)\ge n\gamma(H)$ if $G$ has $n$ vertices with pairwise disjoint closed neighborhoods.
+
+\subsection{How small can the quotient be?}
+
+\begin{theorem}\label{thm:family}
+\begin{enumerate}
+\item[(a)] If $G$ and $H$ are coronas, then $\ir(G\car H)\ge\frac23\ir(G)\ir(H)$.
+\item[(b)] For every $k\ge1$ there are coronas $G$ and $H$ with $4k+8$ and $12$ vertices such that $\ir(G)\ir(H)=12k+24$ and
+$\ir(G\car H)\le8k+28$. So the constant $\frac23$ in \textup{(a)} is the best possible one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+Let $G$ and $H$ be the coronas of graphs with $n$ and $m$ vertices. By Lemma~\ref{lem:corona} we have $\ir(G)\ir(H)=nm$, which
+is the number of cells. Let $D$ be a maximal irredundant set of $G\car H$, let $E$ be the number of cells without elements of
+$D$, and $T$ the number of cells with at least two.
+
+Let the cell $(a,b)$ be empty. Then $K(a,b)$ is undominated, and by Lemma~\ref{lem:kill} it kills some $d\in D$. So
+$\pn(d)\subseteq\{R(a,b),C(a,b)\}$. The element $d$ is not in the cell $(a,b)$. So it cannot be adjacent to both of these
+vertices. Hence $\pn(d)=\{R(a,b)\}$ and $d=R(c,b)$ for some $c$, or $\pn(d)=\{C(a,b)\}$ and $d=C(a,e)$ for some $e$. In the
+first case $K(c,b)$ is adjacent to $d$, but is not a private neighbor of $d$. So the cell $(c,b)$ contains another element of
+$D$. In the second case the same is true for the cell $(a,e)$. We choose one such $d$ for every empty cell. Different empty
+cells have different $d$, because $\pn(d)$ determines the cell. Every $d$ is a vertex $R$ or $C$ in a cell with at least two
+elements of $D$. So $E\le2T$.
+
+It follows that $|D|\ge(nm-E-T)+2T=nm-E+T\ge nm-\frac12E$. Moreover $nm\ge E+T\ge\frac32E$. So $|D|\ge nm-\frac13nm=\frac23nm$.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Let $A$ consist of two complete graphs with the vertices $u_1,\dots,u_k,y$ and $v_1,\dots,v_k,z$, of the edges $u_iv_i$ for
+$i=1,\dots,k$, and of two more vertices $s$ and $t$ that are adjacent to each other and to all other vertices. Let $B$ be the
+$6$-cycle with the vertices $0,1,\dots,5$ in this order. Let $G$ and $H$ be the coronas of $A$ and $B$. By
+Lemma~\ref{lem:corona} we have $\ir(G)\ir(H)=(2k+4)\cdot6$. Let $D$ be the set
+\[
+\begin{array}{c|cccccc}
+ & 0 & 1 & 2 & 3 & 4 & 5\\
+\hline
+u_i & RC & \cdot & \cdot & \cdot & \cdot & RC\\
+v_i & \cdot & \cdot & RC & RC & \cdot & \cdot\\
+y & R & RC & K & K & RC & R\\
+z & K & RC & R & R & RC & K\\
+s,\,t & X & X & X & X & X & X
+\end{array}
+\]
+with $4k+4k+8+8+12=8k+28$ elements. We show that it is a maximal irredundant set.
+
+As before, every $X(a,b)$ has the dominators $X(s,b)$ and $X(t,b)$, and the dominators of $K(a,b)$ are in its cell.
+Table~\ref{tab:dom2} shows the dominators of the vertices $R$ and $C$ in the same way as Table~\ref{tab:dom}. There $u_*$ stands
+for all of $u_1,\dots,u_k$, and $v_*$ for all of $v_1,\dots,v_k$. The undominated vertices are the vertices $K$ in the empty
+cells and in the rows $s$ and $t$, and the vertices $C(u_i,2)$, $C(u_i,3)$, $C(v_i,0)$ and $C(v_i,5)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cccccc}
+$R$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\hline
+$u_i$ & $u_*,y$ & $y$ & $v_i$ & $v_i$ & $y$ & $u_*,y$\\
+$v_i$ & $u_i$ & $z$ & $v_*,z$ & $v_*,z$ & $z$ & $u_i$\\
+$y$ & $u_*,y$ & $y$ & $K$ & $K$ & $y$ & $u_*,y$\\
+$z$ & $K$ & $z$ & $v_*,z$ & $v_*,z$ & $z$ & $K$\\
+$s$, $t$ & $u_*,y,X$ & $y,z,X$ & $v_*,z,X$ & $v_*,z,X$ & $y,z,X$ & $u_*,y,X$
+\end{tabular}
+
+\medskip
+\begin{tabular}{c|cccccc}
+$C$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\
+\hline
+$u_i$ & $0,5$ & $0$ & none & none & $5$ & $0,5$\\
+$v_i$ & none & $2$ & $2,3$ & $2,3$ & $3$ & none\\
+$y$ & $1$ & $1$ & $1,K$ & $4,K$ & $4$ & $4$\\
+$z$ & $1,K$ & $1$ & $1$ & $4$ & $4$ & $4,K$\\
+$s$, $t$ & $X$ & $X$ & $X$ & $X$ & $X$ & $X$
+\end{tabular}
+\caption{The dominators of $R(a,b)$ and of $C(a,b)$ in the proof of Theorem~\ref{thm:family}(b).}
+\label{tab:dom2}
+\end{table}
+
+The places with one entry give the private neighbors:
+\begin{gather*}
+  \pn(R(u_i,b))=\{R(v_i,b)\}\ (b=0,5),\qquad\pn(R(v_i,b))=\{R(u_i,b)\}\ (b=2,3),\\
+  \pn(C(u_i,0))=\{C(u_i,1)\},\qquad\pn(C(u_i,5))=\{C(u_i,4)\},\\
+  \pn(C(v_i,2))=\{C(v_i,1)\},\qquad\pn(C(v_i,3))=\{C(v_i,4)\},\\
+  \pn(R(y,b))=\{R(y,b),R(u_1,b),\dots,R(u_k,b)\}\ (b=1,4),\\
+  \pn(R(z,b))=\{R(z,b),R(v_1,b),\dots,R(v_k,b)\}\ (b=1,4),
+\end{gather*}
+and $\pn(X(a,b))=\{C(a,b)\}$ for $a\in\{s,t\}$ and all $b$. The vertices $C(y,b)$ and $C(z,b)$ with $b=1,4$ are their own
+private neighbors. The other elements of $D$ are $R(y,0)$, $R(y,5)$, $K(y,2)$, $K(y,3)$, $K(z,0)$, $K(z,5)$, $R(z,2)$ and
+$R(z,3)$. They are alone in their cells, and the vertex $K$ of the cell is a private neighbor. So $D$ is irredundant.
+
+For the maximality we use Lemma~\ref{lem:kill}. In the rows $u_i$ the vertices $v\notin D$ for which $N[v]$ contains an
+undominated vertex are the vertices $K$, $R$ and $C$ in the columns $1$ to $4$, and $X(u_i,2)$ and $X(u_i,3)$. Every one of them
+kills an element of $D$:
+\begin{itemize}
+\item $K(u_i,1)$, $C(u_i,1)$ and $C(u_i,2)$ kill $C(u_i,0)$, and $K(u_i,4)$, $C(u_i,4)$ and $C(u_i,3)$ kill $C(u_i,5)$.
+\item $K(u_i,b)$, $R(u_i,b)$ and $X(u_i,b)$ kill $R(v_i,b)$ for $b=2,3$.
+\item $R(u_i,b)$ kills $R(y,b)$ for $b=1,4$, because $u_1,\dots,u_k,y$ are pairwise adjacent.
+\end{itemize}
+The rows $v_i$ follow by symmetry. The permutation that exchanges $u_i$ with $v_i$ for all $i$ and $y$ with $z$ is an
+automorphism of $A$, the map $b\mapsto2-b$ modulo $6$ is an automorphism of $B$, and together they map $D$ to itself. Now let
+$a\in\{s,t\}$. The vertices $K(a,b)$ and $C(a,b)$ kill $X(a,b)$. The vertex $R(a,b)$ is adjacent to all other vertices $R$ in
+the column $b$. So it kills $R(u_1,b)$ for $b=0,5$, it kills $R(y,b)$ for $b=1,4$, and it kills $R(v_1,b)$ for $b=2,3$. This
+proves that $D$ is maximal, so $\ir(G\car H)\le8k+28$. The quotient $(8k+28)/(12k+24)$ tends to $\frac23$.
+\end{proof}
+
+\begin{remark}\label{rem:all}
+For all graphs we have $\gamma(G)\le2\ir(G)-1$ by theorems of Allan and Laskar \cite{AL} and of Bollob\'as and Cockayne
+\cite{BC}. With the theorem of Clark and Suen \cite{CS} this gives
+\[
+  \ir(G\car H)>\tfrac12\gamma(G\car H)\ge\tfrac14\gamma(G)\gamma(H)\ge\tfrac14\ir(G)\ir(H).
+\]
+With the bound in the preprint \cite{AK} the constant $\frac14$ becomes $\frac13$.
+\end{remark}
+
+\section{Small counterexamples}\label{sec:small}
+
+Here $nK_r$ is the disjoint union of $n$ complete graphs with $r$ vertices, and $K_4-e$ is $K_4$ without one edge.
+
+\begin{proposition}\label{prop:small}
+\begin{enumerate}
+\item[(a)] $\Gamma(G\coc H)=\Gamma(G\cod H)=2<\Gamma(G)\Gamma(H)=4$ for $G=H=2K_1$.
+\item[(b)] $\psi(G\sym H)=\psi(G\dis H)=4>\psi(G)\psi(H)=2$ for $G=2K_1$ and $H=2K_2$.
+\item[(c)] $\ad(G\cod H)\le3<\ad(G)\ad(H)=4$ for $G=H=3K_2$.
+\item[(d)] $\ad(H\lex G)=\ad(G\sym H)=\ad(G\dis H)=3>\ad(G)\ad(H)=2$ for $G=3K_1$ and $H=K_4-e$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) We have $\Gamma(2K_1)=2$. The product $2K_1\coc2K_1$ is $2K_2$, and $2K_1\cod2K_1$ is a $4$-cycle. In both graphs every
+minimal dominating set has two elements.
+
+(b) Clearly $\psi(2K_1)=1$. In $2K_2$ there are only two edges, so three classes cannot be pairwise joined, and $\psi(2K_2)=2$.
+Since $G$ has no edges, two vertices of $G\sym H$ or of $G\dis H$ are adjacent if and only if their second coordinates are
+adjacent. So both products consist of two disjoint $4$-cycles. Let $p_1,p_2$ and $r_1,r_2$ be the two pairs of opposite vertices
+of the first one, and $s_1,s_2$ and $u_1,u_2$ those of the second one. The sets $\{p_1,s_1\}$, $\{r_1,s_2\}$, $\{p_2,u_1\}$ and
+$\{r_2,u_2\}$ are independent, and every two of them are joined by an edge. The six edges are $p_1r_1$, $s_1u_1$, $p_1r_2$,
+$r_1p_2$, $s_2u_2$ and $p_2r_2$. So the achromatic number is at least $4$. It is not larger, because five classes would need ten
+edges, and there are only eight.
+
+(c) By Corollary~\ref{cor:thin}(a) we have $\ad(3K_2)=2$. Let $e_1,e_2,e_3$ be the edges of $G$ and $f_1,f_2,f_3$ those of $H$.
+Let $z_i=(a_i,x_i)$ with $a_i\in e_i$ and $x_i\in f_i$ for $i=1,2,3$. A vertex $(b,y)$ with $b\in e_r$ and $y\in f_c$ lies in
+$N[z_i]$ only if $i=r$ or $i=c$, because otherwise $b\perp a_i$ and $y\perp x_i$. So no vertex lies in all three sets $N[z_i]$,
+and Theorem~\ref{thm:thin} gives $\ad(G\cod H)\le3$.
+
+(d) We have $\ad(3K_1)=1$. Let $c_1$ and $c_2$ be the two vertices of degree $3$ in $K_4-e$, and $e_1$ and $e_2$ the other two.
+The sets $\{c_1,e_1\}$ and $\{c_2,e_2\}$ are dominating. They are indivisible, because $\{e_1\}$ and $\{e_2\}$ are not
+dominating. With Lemma~\ref{lem:one} we get $\ad(K_4-e)=2$.
+
+Since $G$ has no edges, two vertices of $H\lex G$, of $G\sym H$ or of $G\dis H$ are adjacent if and only if their coordinates in
+$H$ are adjacent. So each of these graphs is the complete $3$-partite graph $P$ with parts of $3$, $3$ and $6$ vertices. Three
+vertices from different parts have no other common closed neighbor than themselves, so $\ad(P)\le3$ by Theorem~\ref{thm:thin}.
+By Lemma~\ref{lem:one} we have $\ad(P)\ge2$. Suppose that there is a partition of $V(P)$ into two indivisible dominating sets
+$S$ and $S'$, and let $|S|\ge6$. Two adjacent vertices of $P$ form a dominating set. So neither $S$ nor $S'$ contains two
+disjoint edges. Hence all vertices of $S$ except at most one are in the same part. This has to be the part with $6$ vertices,
+and at least $5$ of them are in $S$. So $S$ contains at most one vertex of the other two parts, and $S'$ contains at least $5$
+of their $6$ vertices. But then $S'$ contains two disjoint edges, a contradiction.
+\end{proof}
+
+The complement of $3K_2\cod3K_2$ in part (c) is the direct product of two octahedra $K_{2,2,2}$. Its domination number is $3$,
+and in \cite{NR} it is the counterexample to $\gamma(G\times H)\ge\gamma(G)\gamma(H)$. So part (c) also follows from
+Corollary~\ref{cor:thin}(b).
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python and need no other packages. No computation is
+used in the proofs.
+
+The program \file{verify.py} works from the definitions. For all $153$ pairs of graphs with $2$, $3$ or $4$ vertices it tests
+the inequalities of the $22$ entries, by complete enumeration of the vertex sets of the products. For $\psi$ it looks for
+complete colorings and checks them. No entry that is marked as true in Table~\ref{tab:results} fails, and neither does Vizing's
+conjecture. Then it checks the counterexamples of this paper, the sets in Theorem~\ref{thm:family}(b) for $k\le6$, and the
+example of Kuenzel and Rall for item 2. For Corollary~\ref{cor:eqv} it checks Lemma~\ref{lem:light} by a list of all $79560$
+nonempty independent sets $C\subseteq Q$ with $w(C)<1$. To make sure that the definitions are the same as in \cite{NR}, it also
+computes $45$ numbers that are printed there. One of them comes out differently: for the disjoint union $G_2$ of $K_2$ and $K_1$
+we find $\ad(G_2\cod G_2)=3$, where \cite[page 67]{NR} has $2$. The entry in the table there is not affected.
+
+The program \file{second\_check.py} shares no code with the first one. It tests the entries that are true or open for the same
+pairs of graphs with search trees. It carries out the exchanges in the proof of Theorem~\ref{thm:thin} for the products in
+Section~\ref{sec:ad}, compares Theorem~\ref{thm:grid} with exact covers and Lemma~\ref{lem:root} with exact fractional chromatic
+numbers, checks Lemma~\ref{lem:light} for the graphs in Remark~\ref{rem:eqv} and for smaller ones, takes random irredundant sets
+apart as in Section~\ref{sec:dis}, and compares Tables~\ref{tab:dom} and~\ref{tab:dom2} and the lists in Section~\ref{sec:ir}
+with the definitions.
+
+\section{Open questions}\label{sec:open}
+
+Of the $22$ entries only Vizing's conjecture is left. Some of the answers lead to new questions.
+
+\begin{question}\label{q:psi}
+How few vertices can two graphs $G$ and $H$ with $\psi(G\eqv H)<\psi(G)\,\psi(H)$ have? The graphs in Remark~\ref{rem:eqv} have
+$31+33=64$ vertices. If both graphs have at most $5$ vertices, then our second program finds a complete coloring of $G\eqv H$
+with at least $\psi(G)\,\psi(H)$ classes. And how small can the quotient $\psi(G\eqv H)/(\psi(G)\,\psi(H))$ be? In our examples
+it is close to $1$.
+\end{question}
+
+\begin{question}
+What is the infimum of $\ir(G\car H)/(\ir(G)\ir(H))$ over all graphs $G$ and $H$? By Remark~\ref{rem:all} and
+Theorem~\ref{thm:family} it lies between $\frac14$ and $\frac23$.
+\end{question}
+
+\begin{question}
+What is the smallest constant $c$ such that $\ad(G\times H)\le c\min\{\ad(G),\ad(H)\}$ for all graphs $G$ and $H$? By
+Proposition~\ref{prop:direct} we have $c\le3$. Our first program finds $\ad(G\times H)=3$ for $G=K_4-e$ and $H=K_4$. Since
+$\ad(K_4-e)=2$, this gives $c\ge\frac32$.
+\end{question}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AK}
+M. Aliabadi and E. Krop, A $2/3$ bound for Vizing's conjecture, preprint, version 3, 9 September 2026.
+\href{https://arxiv.org/abs/2607.01109v3}{arXiv:2607.01109v3}.
+
+\bibitem{AL}
+R. B. Allan and R. Laskar, On domination and independent domination numbers of a graph, \emph{Discrete Math.} \textbf{23} (1978),
+73-76. \href{https://doi.org/10.1016/0012-365X(78)90105-X}{doi:10.1016/0012-365X(78)90105-X}.
+
+\bibitem{BG}
+A. M. Barcalkin and L. F. German, The external stability number of the Cartesian product of graphs, \emph{Bul. Akad. Stiinte RSS
+Moldoven.} \textbf{94} (1979), no.~1, 5-8 (in Russian).
+
+\bibitem{BC}
+B. Bollob\'as and E. J. Cockayne, Graph-theoretic parameters concerning domination, independence, and irredundance, \emph{J. Graph
+Theory} \textbf{3} (1979), 241-249. \href{https://doi.org/10.1002/jgt.3190030306}{doi:10.1002/jgt.3190030306}.
+
+\bibitem{B}
+B. Bre\v{s}ar, Vizing-like conjecture for the upper domination of Cartesian products of graphs - the proof, \emph{Electron. J.
+Combin.} \textbf{12} (2005), Note 12. \href{https://doi.org/10.37236/1979}{doi:10.37236/1979}.
+
+\bibitem{BDG}
+B. Bre\v{s}ar, P. Dorbec, W. Goddard, B. L. Hartnell, M. A. Henning, S. Klav\v{z}ar, and D. F. Rall, Vizing's conjecture: a survey
+and recent results, \emph{J. Graph Theory} \textbf{69} (2012), 46-76.
+\href{https://doi.org/10.1002/jgt.20565}{doi:10.1002/jgt.20565}.
+
+\bibitem{BKR}
+B. Bre\v{s}ar, S. Klav\v{z}ar, and D. F. Rall, Dominating direct products of graphs, \emph{Discrete Math.} \textbf{307} (2007),
+1636-1642. \href{https://doi.org/10.1016/j.disc.2006.09.013}{doi:10.1016/j.disc.2006.09.013}.
+
+\bibitem{CS}
+W. E. Clark and S. Suen, An inequality related to Vizing's conjecture, \emph{Electron. J. Combin.} \textbf{7} (2000), Note 4.
+\href{https://doi.org/10.37236/1542}{doi:10.37236/1542}.
+
+\bibitem{CH}
+E. J. Cockayne and S. T. Hedetniemi, Towards a theory of domination in graphs, \emph{Networks} \textbf{7} (1977), 247-261.
+\href{https://doi.org/10.1002/net.3230070305}{doi:10.1002/net.3230070305}.
+
+\bibitem{CHM}
+E. J. Cockayne, S. T. Hedetniemi, and D. J. Miller, Properties of hereditary hypergraphs and middle graphs, \emph{Canad. Math.
+Bull.} \textbf{21} (1978), 461-468. \href{https://doi.org/10.4153/CMB-1978-079-5}{doi:10.4153/CMB-1978-079-5}.
+
+\bibitem{II}
+W. Imrich and H. Izbicki, Associative products of graphs, \emph{Monatsh. Math.} \textbf{80} (1975), 277-281.
+\href{https://doi.org/10.1007/BF01472575}{doi:10.1007/BF01472575}.
+
+\bibitem{JK}
+M. S. Jacobson and L. F. Kinch, On the domination of the products of graphs II: trees, \emph{J. Graph Theory} \textbf{10} (1986),
+97-106. \href{https://doi.org/10.1002/jgt.3190100112}{doi:10.1002/jgt.3190100112}.
+
+\bibitem{KR}
+K. Kuenzel and D. F. Rall, On independent domination in direct products, \emph{Graphs Combin.} \textbf{39} (2023), no.~1, Paper
+No.~7. \href{https://arxiv.org/abs/2203.12397}{arXiv:2203.12397}.
+
+\bibitem{Lratio}
+L. Lov\'asz, On the ratio of optimal integral and fractional covers, \emph{Discrete Math.} \textbf{13} (1975), 383-390.
+\href{https://doi.org/10.1016/0012-365X(75)90058-8}{doi:10.1016/0012-365X(75)90058-8}.
+
+\bibitem{Lbook}
+L. Lov\'asz, \emph{Combinatorial Problems and Exercises}, 2nd ed., North-Holland, Amsterdam, 1993.
+
+\bibitem{NR}
+R. J. Nowakowski and D. F. Rall, Associative graph products and their independence, domination and coloring numbers, \emph{Discuss.
+Math. Graph Theory} \textbf{16} (1996), 53-79. \href{https://doi.org/10.7151/dmgt.1023}{doi:10.7151/dmgt.1023}.
+
+\bibitem{V}
+V. G. Vizing, Some unsolved problems in graph theory, \emph{Uspekhi Mat. Nauk} \textbf{23} (1968), no.~6, 117-134 (in Russian).
+
+\bibitem{Z}
+B. Zelinka, Adomatic and idomatic numbers of graphs, \emph{Math. Slovaca} \textbf{33} (1983), 99-103.
+\href{http://dml.cz/dmlcz/130402}{dml.cz/dmlcz/130402}.
+
+\end{thebibliography}
+
+\end{document}
