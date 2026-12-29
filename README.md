@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the link here -->
+The paper is on Hexagon: [hexagon:2612.10723](https://hexagonmath.org/2612.10723).
 
 In 1996 R. J. Nowakowski and D. F. Rall asked how numbers like the chromatic number behave when two graphs
 are multiplied [1]. They looked at nine kinds of products and collected the answers in two tables, with 22
