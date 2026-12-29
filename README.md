@@ -87,7 +87,7 @@ tests the 22 questions for them, and checks every counterexample.
 
 This takes about 20 seconds. It shares no code with the first program. It tests the questions with other algorithms
 and carries out the constructions in the proofs step by step for many graphs. It also compares the tables in Section 9
-of the paper with the definitions. Both programs run on GitHub after every change.
+of the paper with the definitions.
 
 The programs only cover small graphs and the counterexamples. The statements for all graphs rest on the proofs, which do not use them.
 
