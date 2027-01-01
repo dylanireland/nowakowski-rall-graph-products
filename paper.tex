@@ -171,7 +171,11 @@ Item 4 is true. Its second part was proved by Bre\v{s}ar \cite{B}, its first par
 \cite{BKR}. Item 2 is false: Kuenzel and Rall \cite{KR} found graphs for which $i(G\times H)$ is even smaller than
 $\min\{i(G),i(H)\}$. Vizing's conjecture is open, see the survey \cite{BDG}. Clark and Suen \cite{CS} proved
 $\gamma(G\car H)\ge\frac12\gamma(G)\gamma(H)$, and a recent preprint of Aliabadi and Krop \cite{AK} has $\frac23$ in place of
-$\frac12$. In 2022 item 1 was still unknown \cite[Section 6]{KR}. We have not found any other work on the remaining entries.
+$\frac12$. In 2022 item 1 was still unknown \cite[Section 6]{KR}.
+A special case of item 6 follows from a theorem of Klav\v{z}ar and Yeh \cite[Theorem 6]{KY} of 2002. They proved
+$\chi(G\lex H)\ge\chi_f(G)\chi(H)$, where $\chi_f$ is the fractional chromatic number. Since $G\lex H$ is a subgraph of
+$G\coc H$ and of $G\cod H$, this gives both parts of item 6 if one of the factors satisfies $\chi_f=\chi$.
+We have not found any other work on the remaining entries.
 
 \subsection{Results}
 
@@ -1057,7 +1061,8 @@ the same row and a neighboring column, where the columns $3$ and $0$ are neighbo
 By Lemma~\ref{lem:corona} we have $\ir(G)=7$ and $\ir(H)=4$. Let $D$ be the set of $26$ vertices that is given by
 Figure~\ref{fig:ir} and by the table in it. We show that $D$ is a maximal irredundant set.
 
-\emph{Dominators.} Every $X(a,b)$ has the two dominators $X(s,b)$ and $X(t,b)$. The dominators of $K(a,b)$ are the vertices $R$,
+\emph{Dominators.} Every $X(a,b)$ has at least the two dominators $X(s,b)$ and $X(t,b)$, so it is neither undominated nor a
+private neighbor. The dominators of $K(a,b)$ are the vertices $R$,
 $C$ and $K$ of its cell that are in $D$. Table~\ref{tab:dom} shows the dominators of the other vertices. For $R(a,b)$ it lists
 all rows $c$ with $R(c,b)\in D$ and $c\simeq a$, and for $C(a,b)$ all columns $e$ with $C(a,e)\in D$ and $e\simeq b$. The letter
 $X$ or $K$ in the table stands for the vertex $X(a,b)$ or $K(a,b)$ of the same cell. We see that only vertices $K$ are
@@ -1370,6 +1375,11 @@ M. S. Jacobson and L. F. Kinch, On the domination of the products of graphs II: 
 \bibitem{KR}
 K. Kuenzel and D. F. Rall, On independent domination in direct products, \emph{Graphs Combin.} \textbf{39} (2023), no.~1, Paper
 No.~7. \href{https://arxiv.org/abs/2203.12397}{arXiv:2203.12397}.
+
+\bibitem{KY}
+S. Klav\v{z}ar and H.-G. Yeh, On the fractional chromatic number, the chromatic number, and graph products, \emph{Discrete
+Math.} \textbf{247} (2002), 235-242.
+\href{https://doi.org/10.1016/S0012-365X(01)00312-0}{doi:10.1016/S0012-365X(01)00312-0}.
 
 \bibitem{Lratio}
 L. Lov\'asz, On the ratio of optimal integral and fractional covers, \emph{Discrete Math.} \textbf{13} (1975), 383-390.

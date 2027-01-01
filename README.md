@@ -96,6 +96,8 @@ The programs only cover small graphs and the counterexamples. The statements for
 - Nowakowski and Rall [1] asked the questions and answered 176 of the 198 entries in their tables themselves.
 - Kuenzel and Rall [2] found that the second conjecture is false. The two parts of the fourth one were proved by Brešar,
   Klavžar and Rall [3] and by Brešar [4].
+- A theorem of Klavžar and Yeh [8] on the lexicographic product gives the sixth conjecture if one of the two graphs has
+  equal chromatic and fractional chromatic numbers. The paper proves it for all graphs.
 - For graphs with two points at distance 3 or more the bound for the adomatic number is due to Zelinka [6].
 - For Vizing's conjecture see the survey [7].
 
@@ -115,6 +117,8 @@ How the work was made is stated in the Acknowledgments of the paper.
    (1983), 99-103.
 7. B. Brešar, P. Dorbec, W. Goddard, B. L. Hartnell, M. A. Henning, S. Klavžar and D. F. Rall, [Vizing's conjecture:
    a survey and recent results](https://doi.org/10.1002/jgt.20565), *Journal of Graph Theory* 69 (2012), 46-76.
+8. S. Klavžar and H.-G. Yeh, [On the fractional chromatic number, the chromatic number, and graph
+   products](https://doi.org/10.1016/S0012-365X(01)00312-0), *Discrete Mathematics* 247 (2002), 235-242.
 
 The paper has the full list of references.
 
